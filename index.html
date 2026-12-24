@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Heft</title>
+<meta name="description" content="Meet a strange English word, pull it apart to its roots, and make it heavier each time you use it.">
+<link rel="canonical" href="https://technicallytechnicaldesign.github.io/HEFT/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heft">
+<meta property="og:description" content="Meet a strange English word, pull it apart to its roots, and make it heavier each time you use it.">
+<meta property="og:url" content="https://technicallytechnicaldesign.github.io/HEFT/">
+<meta property="og:image" content="https://technicallytechnicaldesign.github.io/HEFT/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<style>
+@font-face {font-family: 'Anybody';font-style: normal;font-weight: 100 900;font-stretch: 50% 150%;font-display: swap;src: url(fonts/anybody-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Anybody';font-style: normal;font-weight: 100 900;font-stretch: 50% 150%;font-display: swap;src: url(fonts/anybody-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Fraunces';font-style: normal;font-weight: 100 900;font-display: swap;src: url(fonts/fraunces-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Fraunces';font-style: normal;font-weight: 100 900;font-display: swap;src: url(fonts/fraunces-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Newsreader';font-style: italic;font-weight: 400 600;font-display: swap;src: url(fonts/newsreader-italic-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Newsreader';font-style: italic;font-weight: 400 600;font-display: swap;src: url(fonts/newsreader-italic-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Newsreader';font-style: normal;font-weight: 400 600;font-display: swap;src: url(fonts/newsreader-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face {font-family: 'Newsreader';font-style: normal;font-weight: 400 600;font-display: swap;src: url(fonts/newsreader-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{color-scheme:light dark;--wall:light-dark(#fff,#111);--wallink:light-dark(#111,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--wallink);font:18px/1.45 Newsreader,Georgia,serif;overflow-x:clip}
+main{display:grid;min-height:100%}
+section{grid-area:1/1;display:flex;flex-direction:column;min-height:100dvh;background:var(--bg);color:var(--ink);padding:0 max(4vw,18px) 28px;overflow:clip}
+header{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:16px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;min-height:44px;padding:8px 2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,h1:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.brand{font:900 24px/1 Fraunces,serif}
+.solid{background:var(--ink);color:var(--bg);border-radius:99px;padding:10px 24px;font-weight:600}
+.line{border:1.5px solid currentColor;border-radius:99px;padding:10px 22px}
+.solid,.line,.quiet{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}
+.solid:hover,.line:hover{transform:translateY(-2px)}.solid:active,.line:active{transform:scale(.95)}
+.quiet{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.stage{flex:1 0 auto;min-height:min(46vh,430px);transition:min-height .55s cubic-bezier(.2,.9,.2,1);display:grid;place-content:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage:active{cursor:grabbing}
+h1{margin:0;transition:margin .55s cubic-bezier(.2,.9,.2,1);line-height:.98;white-space:nowrap;text-align:center;font-weight:400}
+.part{transform-origin:50% 78%}.part,.l{display:inline-block}.l{will-change:transform;pointer-events:none;transform-origin:50% 70%}
+.stack .part{display:block}
+.open .stage{min-height:0;padding:12px 0}.open h1{margin-top:calc(-1*var(--up,0px))}
+.roots{flex:none;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.9,.2,1)}
+.roots>div{overflow:hidden}
+.open .roots{grid-template-rows:1fr}
+.cols{display:grid;text-align:center;gap:10px;margin:0;padding:4px 0 10px}
+.cols div{opacity:0;transform:translateY(-36px);transition:transform .7s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+.open .cols div{opacity:1;transform:none;transition-delay:calc(.12s*var(--i) + .15s)}
+.cols b{display:block;font:600 clamp(18px,2.6vw,30px)/1.15 Newsreader,serif;font-style:italic;overflow-wrap:anywhere}
+.cols span{display:block;font-size:clamp(15px,1.5vw,18px);line-height:1.25}
+.story{max-width:60ch;margin:0 auto 18px;text-align:center;text-wrap:balance}
+.say{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 18px;margin-bottom:18px}
+.text{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px 44px;border-top:1.5px solid;padding:20px 0 24px}
+.text p{margin:0;text-wrap:pretty}.text .def{font-size:clamp(22px,2.3vw,30px);line-height:1.2}
+.text small,.lab{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.act form{display:flex;flex-wrap:wrap;gap:12px;flex:1 1 100%;align-items:end}
+.act label{flex:1 1 280px;font-size:15px;font-weight:600}
+input,textarea{display:block;width:100%;font-size:18px;font-weight:400;background:none;border:0;border-bottom:1.5px solid;border-radius:0;padding:8px 0;min-height:44px}
+::placeholder{color:inherit;opacity:.72}
+.scale{flex:1 1 100%;display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+.scale i{flex:1;height:1.5px;background:currentColor;position:relative}
+.scale i::after{content:"";position:absolute;left:0;bottom:0;width:var(--w);height:calc(2px + var(--h)*14px);background:currentColor;clip-path:polygon(0 100%,100% 0,100% 100%);transition:width .8s cubic-bezier(.2,1.4,.4,1),height .8s}
+.diary{list-style:none;margin:0;padding:0;flex:1 1 100%;font-size:16px}.diary li{padding:5px 0}
+.wall{--bg:var(--wall);--ink:var(--wallink)}
+.rows{flex:1;padding:12px 0 36px}
+.row{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}
+.row.last{justify-content:flex-start;gap:.35em}
+.row button{padding:0;min-height:44px;line-height:1.04;text-align:left;position:relative;z-index:1;transition:opacity .35s}
+.row .l{will-change:auto}
+.rows{position:relative}.rows.on button{opacity:.2}.rows.on button.hot,.rows.on button.kin{opacity:1}.row button.hot{z-index:2}
+.rows svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rows path{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:1}
+.note.cap{position:sticky;top:0;z-index:4;background:var(--bg);margin:0;padding:10px 0;min-height:3.9em;max-width:none}
+.right{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 20px}
+.kin{margin-top:4px}.cols .quiet{padding:2px 4px}
+.wall h2{font:500 clamp(28px,4vw,44px)/1.05 Fraunces,serif;margin:56px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 36px;margin:14px 0 0}
+.grid>*{border-top:1.5px solid;padding:14px 0 26px;text-align:left}
+.grid b{display:block;font:italic 600 28px/1.1 Newsreader,serif}
+.grid .has{display:block;font-size:30px;line-height:1.1;padding:4px 0;min-height:44px}
+.dots{display:block;letter-spacing:.12em;font:900 34px/.7 Fraunces,serif;padding:0 0 14px;overflow-wrap:anywhere}
+.seal h1{letter-spacing:.06em;font-family:Fraunces,serif;font-weight:900;white-space:normal;overflow-wrap:anywhere;line-height:.6;padding-bottom:.3em}
+.seal .stage{cursor:default;touch-action:auto}
+.seal .big{font-size:clamp(28px,4vw,48px);line-height:1.08;margin:0 0 8px;font-family:Fraunces,serif;font-weight:500}
+.empty{font:100 clamp(38px,8.5vw,112px)/1.02 Fraunces,serif;max-width:12ch;margin:3vh 0 24px}
+.note{font-size:16px;margin:0 0 14px;max-width:62ch}
+dialog{border:0;padding:28px;width:min(520px,calc(100vw - 32px));background:var(--wallink);color:var(--wall)}
+dialog::backdrop{background:#0009}
+dialog form{display:grid;gap:18px}dialog h2{font:900 34px/1 Fraunces,serif;margin:0}
+dialog .solid{background:var(--wall);color:var(--wallink)}
+[hidden]{display:none!important}
+@media(max-width:760px){.text{grid-template-columns:1fr;gap:18px}section:not(.open) .stage{min-height:42vh}.act .solid{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<dialog id="add" aria-labelledby="addh"><form method="dialog" id="addf">
+<h2 id="addh">Caught one yourself?</h2>
+<label for="a-w" class="lab">The word<input id="a-w" required maxlength="28" autocomplete="off"></label>
+<label for="a-m" class="lab">What it means<input id="a-m" required maxlength="220" autocomplete="off"></label>
+<label for="a-r" class="lab">Where it comes from, if you know<input id="a-r" maxlength="220" autocomplete="off"></label>
+<label for="a-n" class="lab">Where you found it<input id="a-n" maxlength="220" autocomplete="off"></label>
+<div class="act"><button class="solid" id="a-ok">Keep it</button><button class="quiet" type="button" id="a-no">Close</button></div>
+</form></dialog>
+<script>
+{
+const W=[
+{w:'petr|ichor',say:'PET-ry-kor',k:'noun',m:'The smell of rain landing on dry ground.',r:[['petra','Greek, rock'],['ichor','Greek, the fluid in the veins of the gods']],s:'Made up in 1964 by two scientists in Australia, Isabel Joy Bear and Richard Thomas, who needed a name for the smell they were studying.',e:'She opened the window before the storm was over, just for the *petrichor*.',d:'Next time it rains after a dry spell, stop at the door and name the smell out loud.',c:['#17404a','#d8f3ec'],f:'F',b:'rain'},
+{w:'de|fenestr|ate',say:'dee-FEN-uh-strayt',k:'verb',m:'To throw someone or something out of a window.',r:[['de','Latin, down or out'],['fenestra','Latin, window'],['-ate','makes it a verb']],s:'In Prague in 1618 two regents and their secretary were thrown from a castle window. All three lived. The Thirty Years’ War followed.',e:'One more pop-up and I will *defenestrate* this laptop.',d:'Threaten an object that has earned it. Do not follow through.',c:['#ffd21f','#1b1400'],f:'A',b:'toss'},
+{w:'susurrus',say:'soo-SUR-us',k:'noun',m:'A low whispering or rustling sound.',r:[['susurrus','Latin, a humming, a whispering']],s:'The word is an imitation. Say it slowly and it makes the sound it means.',e:'There was only the *susurrus* of a hundred people pretending not to talk.',d:'Find one today: leaves, a fan, a queue. Write down where it was.',c:['#c9d8c0','#16301c'],f:'F',b:'whisper'},
+{w:'apric|ity',say:'uh-PRISS-ih-tee',k:'noun',m:'The warmth of the sun in winter.',r:[['apricus','Latin, warmed by the sun'],['-ity','the state of being so']],s:'It turns up in an English dictionary in 1623 and then almost nowhere, until people started passing it round again.',e:'We moved the chairs twice to stay in the *apricity*.',d:'On the next cold clear day, stand in the sun for one minute and tell somebody the word for it.',c:['#ff7a3d','#2b0c00'],f:'F',b:'sun'},
+{w:'palim|psest',say:'PAL-imp-sest',k:'noun',m:'A page scraped clean and written on again, with the old text still showing through.',r:[['palin','Greek, again'],['psestos','Greek, rubbed smooth']],s:'Parchment cost too much to throw away, so people scraped it and started over. Some lost books survive only underneath other ones.',e:'The workshop wall was a *palimpsest* of old measurements.',d:'Spot something with its past showing through: a shop sign, a desk, a repainted door.',c:['#e6c9d6','#4a1030'],f:'F',b:'ghost'},
+{w:'bou|stroph|edon',say:'boo-struh-FEE-dun',k:'adverb, adjective',m:'Written left to right, then right to left, line by line.',r:[['bous','Greek, ox'],['strophe','Greek, a turning'],['-edon','Greek, in the manner of']],s:'The way an ox turns at the end of each furrow. Some early Greek inscriptions run like this.',e:'He mows the lawn *boustrophedon* and gets cross if you call it back and forth.',d:'Mow, vacuum, paint or 3D print something this way, and call it by its name.',c:['#3c5a14','#f3f7c4'],f:'A',b:'ox'},
+{w:'tmesis',say:'tuh-MEE-sis',k:'noun',m:'Splitting a word open to put another one inside it.',r:[['tmesis','Greek, a cutting, from temnein, to cut']],s:'Abso-bloody-lutely is one. So is a whole nother.',e:'“Fan-flipping-tastic,” she said, a perfect *tmesis*.',d:'Break a word in half today and put something ruder in the middle.',c:['#d91d14','#fff'],f:'A',b:'cut'},
+{w:'crepuscul|ar',say:'krih-PUS-kyuh-lur',k:'adjective',m:'Of twilight. Active at dawn and dusk.',r:[['crepusculum','Latin, twilight'],['-ar','belonging to']],s:'Biologists use it for animals that skip both day and night, such as rabbits and deer.',e:'My best ideas are *crepuscular* and gone by breakfast.',d:'Go out at dusk and count what is awake.',c:['#3a2b66','#ffd9c4'],f:'F',b:'dusk'},
+{w:'borborygmus',say:'bor-buh-RIG-mus',k:'noun',m:'The rumble of a stomach.',r:[['borborygmos','Greek, a rumbling, made to sound like one']],s:'More than one rumble makes borborygmi.',e:'The meeting ended early, on account of a *borborygmus* in the second row.',d:'When it happens in a quiet room, announce it by its full name.',c:['#7a2f12','#ffe0b8'],f:'A',b:'rumble'},
+{w:'ultra|crepid|arian',say:'ul-truh-krep-ih-DAIR-ee-un',k:'adjective, noun',m:'Giving opinions on things you know nothing about.',r:[['ultra','Latin, beyond'],['crepida','Latin, sandal'],['-arian','one who']],s:'A cobbler corrected a sandal in a painting by Apelles, then started on the leg. The painter told him to stick to the sandal.',e:'The comment section was *ultracrepidarian* to the last man.',d:'Catch yourself doing it once this week, and say so.',c:['#1238c9','#fff'],f:'A',b:'puff'},
+{w:'sesqui|pedal|ian',say:'ses-kwih-puh-DAY-lee-un',k:'adjective',m:'Of words: very long. Of people: fond of them.',r:[['sesqui','Latin, one and a half'],['pedalis','Latin, of a foot'],['-ian','belonging to']],s:'Literally a foot and a half long. The Roman poet Horace used it to complain about other people’s words.',e:'It was a *sesquipedalian* way to say the printer was broken.',d:'Use this word to describe somebody’s email.',c:['#f6b8cf','#3d0420'],f:'A',b:'long'},
+{w:'sy|zygy',say:'SIZ-ih-jee',k:'noun',m:'Three bodies in space lined up in a row.',r:[['syn','Greek, together'],['zygon','Greek, a yoke']],s:'Every eclipse is one: Sun, Earth and Moon in a line.',e:'Bus, train and coffee all on time, a small Tuesday *syzygy*.',d:'Notice when three things line up for you, and call it.',c:['#101b3d','#ffe88a'],f:'A',b:'align'},
+{w:'zug|zwang',say:'TSOOK-tsvang',k:'noun',m:'Having to move when every move makes it worse.',r:[['Zug','German, move'],['Zwang','German, compulsion']],s:'From chess, where you are not allowed to pass.',e:'Answer the text or ignore the text: pure *zugzwang*.',d:'Name one you are in right now. Then make the least bad move.',c:['#d9d9d9','#111'],f:'A',b:'stuck'},
+{w:'mumpsimus',say:'MUMP-sih-mus',k:'noun',m:'Someone who sticks to a mistake after being shown it is wrong. Also the mistake.',r:[['sumpsimus','Latin, we have taken, said wrongly']],s:'An old priest kept saying mumpsimus at Mass. Told the word was sumpsimus, he carried on as before.',e:'He says “expresso” on purpose now, the old *mumpsimus*.',d:'Find your own. Everybody has one they refuse to fix.',c:['#00806a','#fff'],f:'F',b:'swap'},
+{w:'velle|ity',say:'vuh-LEE-ih-tee',k:'noun',m:'A wish so weak that you do nothing about it.',r:[['velle','Latin, to wish'],['-ity','the state of being so']],s:'The lowest grade of wanting something.',e:'Learning the accordion never got past a *velleity*.',d:'Pick one of yours. Give it ten minutes or let it go.',c:['#bfe3f7','#0b3350'],f:'F',b:'almost'},
+{w:'calli|pyg|ian',say:'kal-ih-PIJ-ee-un',k:'adjective',m:'Having a beautiful backside.',r:[['kallos','Greek, beauty'],['pyge','Greek, buttocks'],['-ian','belonging to']],s:'The Greeks used it for a statue of Aphrodite looking over her shoulder at the evidence.',e:'It was a *callipygian* armchair, and it knew it.',d:'Use it on furniture, fruit or a horse. People at your own risk.',c:['#ff5b78','#2c0009'],f:'A',b:'wobble'},
+{w:'quockerwodger',say:'KWOK-er-woj-er',k:'noun',m:'A wooden puppet on strings. Then, a politician somebody else is working.',r:[['?','nobody knows, and it may just have been made up']],s:'Victorian slang. Some words arrive without papers.',e:'He sat on the board as their *quockerwodger*.',d:'Say it three times fast, then use it about the news.',c:['#8a1c4a','#ffe7a8'],f:'F',b:'puppet'},
+{w:'eu|cata|strophe',say:'yoo-kuh-TAS-truh-fee',k:'noun',m:'The sudden good turn when all seemed lost.',r:[['eu','Greek, good'],['kata','Greek, down'],['strophe','Greek, a turning']],s:'J. R. R. Tolkien coined it in a letter in 1944. A disaster, but the nice kind.',e:'The missing screw was in his pocket all along: *eucatastrophe*.',d:'Tell someone about a time yours came through at the last minute.',c:['#f2f200','#1a1a00'],f:'F',b:'leap'},
+{w:'letho|logica',say:'lee-thuh-LOJ-ih-kuh',k:'noun',m:'Not being able to remember the word you want.',r:[['lethe','Greek, forgetfulness'],['logos','Greek, word']],s:'Lethe was also the river in the underworld that made the dead forget.',e:'“Pass me the, the, the…” said Dad, deep in *lethologica*.',d:'Next time a word goes missing, use this one in its place. If you can remember it.',c:['#efe9ff','#33206b'],f:'F',b:'forget'},
+{w:'murmur|ation',say:'mur-muh-RAY-shun',k:'noun',m:'A flock of starlings, turning as one.',r:[['murmur','Latin, a low sound'],['-ation','the act of it']],s:'Probably named for the noise the birds make together at dusk.',e:'The whole class got up like a *murmuration* and went for the door.',d:'Look for a crowd that moves like one thing.',c:['#ffb199','#3a1408'],f:'F',b:'flock'},
+{w:'nocti|lucent',say:'nok-tih-LOO-sunt',k:'adjective',m:'Shining at night.',r:[['nox','Latin, night'],['lucere','Latin, to shine']],s:'Noctilucent clouds sit so high that they still catch the sun after dark. Summer nights in the north are the time to look.',e:'The fridge stood open, *noctilucent* and nearly empty.',d:'Turn the lights off tonight. What in the room is noctilucent?',c:['#071d2b','#8ff5e4'],f:'A',b:'glow'},
+{w:'ante|diluv|ian',say:'an-tee-dih-LOO-vee-un',k:'adjective',m:'So old it is from before the Flood.',r:[['ante','Latin, before'],['diluvium','Latin, a flood'],['-ian','belonging to']],s:'It once meant exactly that. Now it is mostly for boilers and opinions.',e:'The school’s *antediluvian* plotter still works if you hit it.',d:'Find the most antediluvian thing in your house that is still in use.',c:['#0b6fb8','#fff'],f:'F',b:'float'},
+{w:'clino|mania',say:'kly-noh-MAY-nee-uh',k:'noun',m:'A powerful wish to stay in bed.',r:[['klinein','Greek, to lean, to lie back'],['mania','Greek, madness']],s:'The same root gives us recline and clinic, a place with beds.',e:'It is not laziness, it is seasonal *clinomania*.',d:'Use it as your official reason, once.',c:['#d7c3f0','#2d1150'],f:'F',b:'lie'},
+{w:'e|bullient',say:'ih-BULL-yunt',k:'adjective',m:'Bubbling over with cheer.',r:[['ex','Latin, out'],['bullire','Latin, to bubble']],s:'It used to describe boiling water. The cheerful people came later.',e:'She was *ebullient* before coffee, which nobody could forgive.',d:'Describe a person with it, to their face.',c:['#ff9d00','#2a1500'],f:'A',b:'boil'},
+{w:'ana|strophe',say:'uh-NASS-truh-fee',k:'noun',m:'Words put in an unusual order, for effect.',r:[['ana','Greek, back, up'],['strophe','Greek, a turning']],s:'Yoda does it in nearly every line.',e:'“Hungry I am,” he said. *Anastrophe*, or just tired.',d:'One sentence backwards today you must say.',c:['#0a5c4c','#ffe4d6'],f:'F',b:'invert'},
+{w:'noct|ambul|ist',say:'nok-TAM-byuh-list',k:'noun',m:'Someone who walks at night, often asleep.',r:[['nox','Latin, night'],['ambulare','Latin, to walk'],['-ist','one who does it']],s:'It means the same as somnambulist, but names the night instead of the sleep.',e:'The biscuit tin was empty again, thanks to our resident *noctambulist*.',d:'Take a ten-minute walk after dark with no reason for it.',c:['#26324f','#f4e6b0'],f:'F',b:'stroll'},
+{w:'fun|ambul|ist',say:'fyoo-NAM-byuh-list',k:'noun',m:'A tightrope walker.',r:[['funis','Latin, rope'],['ambulare','Latin, to walk'],['-ist','one who does it']],s:'The fun in it is only rope.',e:'She crossed the wet deck like a *funambulist* with a tray of coffee.',d:'Walk a kerb or a line on the floor, and introduce yourself properly.',c:['#f7a8a0','#3a0a12'],f:'A',b:'rope'},
+{w:'pel|lucid',say:'puh-LOO-sid',k:'adjective',m:'Clear enough to let light through. Also, easy to understand.',r:[['per','Latin, through'],['lucidus','Latin, bright, from lucere, to shine']],s:'The per got swallowed by the l that follows it.',e:'For once the instructions were *pellucid*.',d:'Hold something up to a window today and see if it earns the word.',c:['#cdeee8','#07403c'],f:'F',b:'clear'},
+{w:'kal|opsia',say:'kuh-LOP-see-uh',k:'noun',m:'The delusion that things are more beautiful than they are.',r:[['kalos','Greek, beautiful'],['opsis','Greek, sight']],s:'It sounds like a complaint. Most days it is a gift.',e:'He bought the van in a fit of *kalopsia*.',d:'Look at something ugly for a full minute and see if it turns.',c:['#ffc2dc','#5a0638'],f:'F',b:'rosy'},
+{w:'dromo|mania',say:'droh-muh-MAY-nee-uh',k:'noun',m:'An irrational urge to wander off.',r:[['dromos','Greek, running, a course'],['mania','Greek, madness']],s:'The same dromos is in hippodrome, a course for horses.',e:'Spring came, and with it the *dromomania*.',d:'Get off one stop early, or take the turn you never take.',c:['#c8f03c','#1c2600'],f:'A',b:'run'},
+{w:'ped|i|gree',say:'PED-ih-gree',k:'noun',m:'A line of ancestors.',r:[['pes','Latin, foot'],['de','French, of'],['grue','French, crane, the bird']],s:'From pied de grue, a crane’s foot: the mark in old family trees was three lines spreading like a bird’s toes.',e:'The dog has a *pedigree*. The sofa it ate did not.',d:'Look for a crane’s foot in the next chart or diagram you see.',c:['#8c3b1f','#fff0dc'],f:'F',b:'branch'},
+{w:'leth|argy',say:'LETH-er-jee',k:'noun',m:'A heavy lack of energy.',r:[['lethe','Greek, forgetfulness'],['argos','Greek, idle']],s:'You know this one. You may not have known that forgetting is folded up inside it.',e:'After lunch the whole office sank into *lethargy*.',d:'Blame the river Lethe next time you cannot get off the sofa.',c:['#b9b4a6','#24211a'],f:'F',b:'sink'},
+{w:'zeugma',say:'ZOOG-muh',k:'noun',m:'One word doing two jobs that do not match.',r:[['zeugma','Greek, a yoking, from zygon’s family']],s:'“She left in a taxi and a temper.” One left, two very different ways to go.',e:'He lost his keys and his patience, a textbook *zeugma*.',d:'Make one about your own day. Verbs like take, lose and catch work best.',c:['#5b2bd6','#fff'],f:'A',b:'yoke'},
+{w:'ante|pen|ultimate',say:'an-tee-pen-UL-tih-mut',k:'adjective',m:'Third from the end.',r:[['ante','Latin, before'],['paene','Latin, almost'],['ultimus','Latin, last']],s:'Before the almost last.',e:'He quit on the *antepenultimate* page, which is a kind of crime.',d:'Take the antepenultimate biscuit, and say so.',c:['#ffde8a','#3b1d00'],f:'A',b:'third'},
+{w:'a|tom',say:'AT-um',k:'noun',m:'The smallest piece of an element. Once, the smallest piece of anything.',r:[['a-','Greek, not'],['temnein','Greek, to cut']],s:'It means uncuttable. Then somebody cut it.',e:'There is not one *atom* of sense in this manual.',d:'Use it in its old sense: the bit you cannot divide any further.',c:['#002fa7','#ffe94d'],f:'A',b:'orbit'},
+{w:'hecatom|b',say:'HEK-uh-toom',k:'noun',m:'A sacrifice of a hundred oxen. Now, any great slaughter.',r:[['hekaton','Greek, a hundred'],['bous','Greek, ox']],s:'All that is left of the ox is the b.',e:'The first frost made a *hecatomb* of the tomatoes.',d:'Save it for a truly bad day: inbox, chess, houseplants.',c:['#a8121f','#ffe9d1'],f:'F',b:'domino'},
+{w:'plen|i|lune',say:'PLEN-ih-loon',k:'noun',m:'The full moon.',r:[['plenus','Latin, full'],['-i-','joins the two'],['luna','Latin, moon']],s:'Mostly a poet’s word, and rare even there.',e:'We drove home by *plenilune* with the headlights feeling silly.',d:'Go out and look at it. You have about a day.',c:['#14142b','#f5efd6'],f:'F',b:'moon'},
+{w:'lucubr|ation',say:'loo-kyuh-BRAY-shun',k:'noun',m:'Hard study late at night, and whatever it produces.',r:[['lucubrare','Latin, to work by lamplight, from lux, light'],['-ation','the act of it']],s:'You are reading this after ten, so you are halfway there.',e:'The model was finished at two, after a week of *lucubration*.',d:'Name tonight’s project properly in the file name.',c:['#2b1608','#ffc46b'],f:'F',b:'candle'},
+{w:'brum|al',say:'BROO-mul',k:'adjective',m:'Of winter, wintry.',r:[['bruma','Latin, midwinter, squeezed from brevima, the shortest day'],['-al','belonging to']],s:'The word is a day that got shorter.',e:'It was a *brumal* sort of breakfast, eaten in the dark.',d:'Say it to someone in a big coat before the days get long again.',c:['#dcebf5','#12344d'],f:'F',b:'shiver'},
+{w:'triskaideka|phobia',say:'tris-ky-dek-uh-FOH-bee-uh',k:'noun',m:'Fear of the number thirteen.',r:[['triskaideka','Greek, thirteen: three and ten'],['phobos','Greek, fear']],s:'Watch the thirteenth letter. The others will not stand near it.',e:'The lift skips from 12 to 14, out of *triskaidekaphobia*.',d:'Do something thirteen times today and live to tell of it.',c:['#0f0f0f','#ff5a4d'],f:'A',b:'shun'},
+{w:'ab|squat|ulate',say:'ab-SKWOT-yuh-layt',k:'verb',m:'To leave in a hurry, usually without a word.',r:[['ab-','Latin, away'],['squat','English, to crouch'],['-ulate','borrowed from perambulate']],s:'Joke Latin from America in the 1830s. It means to get up out of a squat and go.',e:'When the bill arrived, he had already *absquatulated*.',d:'Leave a room today and announce that you are doing this.',c:['#ffcf40','#2a1a00'],f:'A',b:'run'},
+{w:'a|gelast',say:'AJ-uh-last',k:'noun',m:'Someone who never laughs.',r:[['a-','Greek, not'],['gelan','Greek, to laugh']],s:'The French writer Rabelais is said to have brought it out of Greek. He had met a few.',e:'Every meeting has one *agelast*, and he always sits opposite me.',d:'Find an agelast and tell them your best joke. Report back.',c:['#5c6670','#ffffff'],f:'A',b:'stuck'},
+{w:'ailuro|phile',say:'eye-LOOR-uh-file',k:'noun',m:'A person who loves cats.',r:[['ailouros','Greek, cat'],['philos','Greek, dear, beloved']],s:'It sounds like a diagnosis, and most cats would agree.',e:'You could tell he was an *ailurophile* by the state of his trousers.',d:'Greet a cat formally and tell it what you are.',c:['#f0b48a','#3b1604'],f:'F',b:'stroll'},
+{w:'a|krasia',say:'uh-KRAY-zee-uh',k:'noun',m:'Knowing what you should do, and doing the other thing.',r:[['a-','Greek, without'],['kratos','Greek, power']],s:'The Greeks had a word for it, which means they did it too.',e:'It was two in the morning and one more episode, pure *akrasia*.',d:'Catch it in the act once today. Naming it counts.',c:['#7b2d8e','#fff0ff'],f:'F',b:'almost'},
+{w:'alacr|ity',say:'uh-LAK-rih-tee',k:'noun',m:'Cheerful readiness. Doing it at once, and gladly.',r:[['alacer','Latin, brisk'],['-ity','the state of being so']],s:'Speed alone is not enough. You have to want to.',e:'He accepted the last slice with *alacrity*.',d:'Answer one boring request today with alarming alacrity.',c:['#00a878','#00170f'],f:'A',b:'run'},
+{w:'ambi|sinister',say:'am-bee-SIN-iss-ter',k:'adjective',m:'Clumsy with both hands.',r:[['ambi','Latin, both'],['sinister','Latin, left']],s:'Made to match ambidextrous, which means two right hands. This is the other kind.',e:'I am *ambisinister* with wrapping paper.',d:'Write your name with the wrong hand, then decide if you qualify.',c:['#ffd6e0','#4d0a1f'],f:'A',b:'wobble'},
+{w:'ana|chron|ism',say:'uh-NAK-ruh-niz-um',k:'noun',m:'Something in the wrong time.',r:[['ana','Greek, against'],['chronos','Greek, time'],['-ism','makes it a thing']],s:'A wristwatch on a Roman soldier is the usual example.',e:'His fax machine was a proud *anachronism*.',d:'Spot one today: in a film, on a street, in your own kitchen.',c:['#cbb68c','#2c1f06'],f:'F',b:'invert'},
+{w:'apo|phen|ia',say:'ap-uh-FEE-nee-uh',k:'noun',m:'Seeing connections between things that have none.',r:[['apo','Greek, away, off'],['phainein','Greek, to appear'],['-ia','a condition']],s:'Coined by the German psychiatrist Klaus Conrad in 1958.',e:'Three red cars in a row is not a sign, it is *apophenia*.',d:'Find a pattern in today that is almost certainly not there.',c:['#1f3a5f','#ffd9a0'],f:'F',b:'align'},
+{w:'apo|trop|aic',say:'ap-uh-troh-PAY-ik',k:'adjective',m:'Meant to keep evil away.',r:[['apo','Greek, away'],['tropos','Greek, a turn'],['-aic','belonging to']],s:'It turns evil away, quite literally. Horseshoes, painted eyes and some doorbells do the job.',e:'She hung the garlic by the door for *apotropaic* reasons, and for pasta.',d:'Choose something on your desk and appoint it as your guard.',c:['#0d4f9e','#ffffff'],f:'F',b:'puff'},
+{w:'archi|pelago',say:'ar-kih-PEL-uh-goh',k:'noun',m:'A sea full of islands, and the islands in it.',r:[['archi-','Greek, first, chief'],['pelago','Italian, open sea']],s:'It was once the name of one sea, the Aegean. The islands took it over later.',e:'The floor was an *archipelago* of socks.',d:'Look at a mess from above and chart it.',c:['#0a9396','#001a1c'],f:'F',b:'float'},
+{w:'avuncul|ar',say:'uh-VUNG-kyuh-lur',k:'adjective',m:'Like a kind uncle.',r:[['avunculus','Latin, mother’s brother'],['-ar','belonging to']],s:'Only the uncle on your mother’s side, if you were Roman.',e:'The plumber gave the boiler an *avuncular* pat.',d:'Give one piece of advice nobody asked for, warmly.',c:['#7a4a2b','#ffeed9'],f:'F',b:'stroll'},
+{w:'balderdash',say:'BAWL-der-dash',k:'noun',m:'Nonsense.',r:[['?','nobody is sure']],s:'It was also a cheap mix of drinks, such as wine let down with beer. The talk may have come after.',e:'That is *balderdash*, and you have the receipt to prove it.',d:'Use it in place of the word you were going to use.',c:['#e4572e','#1a0500'],f:'A',b:'boil'},
+{w:'bib|ulous',say:'BIB-yuh-lus',k:'adjective',m:'Fond of a drink. Also, good at soaking things up.',r:[['bibere','Latin, to drink'],['-ulous','given to']],s:'A sponge and an uncle can both be bibulous. The same root gives us imbibe and beverage.',e:'It was a long and *bibulous* lunch.',d:'Test your kitchen paper and tell it the result.',c:['#8c1c3a','#ffe6ea'],f:'F',b:'wobble'},
+{w:'bricol|age',say:'bree-koh-LAHZH',k:'noun',m:'Something made from whatever was lying around.',r:[['bricoler','French, to tinker'],['-age','the act of it']],s:'In France it is also the plain word for doing it yourself.',e:'The shelf was a *bricolage* of ski, broom and hope.',d:'Fix something today with only what is in the room.',c:['#f4a300','#251500'],f:'A',b:'almost'},
+{w:'brobdingnag|ian',say:'brob-ding-NAG-ee-un',k:'adjective',m:'Enormous.',r:[['Brobdingnag','the land of giants in Gulliver’s Travels'],['-ian','belonging to']],s:'Gulliver met the tiny people first. This is where he went next.',e:'He came home with a *brobdingnagian* courgette.',d:'Use it on something that is only slightly too big.',c:['#214e34','#e9ffd9'],f:'A',b:'puff'},
+{w:'caco|phon|y',say:'kuh-KOF-uh-nee',k:'noun',m:'A clash of ugly sounds.',r:[['kakos','Greek, bad'],['phone','Greek, sound'],['-y','makes it a noun']],s:'Its opposite is euphony, which is what the neighbours think they are playing.',e:'The kitchen woke up in a *cacophony* of pans.',d:'Stop and count the sounds in one noisy place.',c:['#ffe600','#1d1200'],f:'A',b:'rumble'},
+{w:'cata|wampus',say:'kat-uh-WOM-pus',k:'adjective, adverb',m:'Crooked, askew, out of line.',r:[['cater','as in cater-corner, perhaps'],['wampish','to twist about like a fish, perhaps']],s:'American, and nobody is certain of either half. That suits it.',e:'The picture has hung *catawampus* since the party.',d:'Straighten one catawampus thing. Or tilt one.',c:['#b5e2fa','#0b2b40'],f:'A',b:'wobble'},
+{w:'chatoy|ant',say:'shuh-TOY-unt',k:'adjective',m:'Shining with a moving band of light, like a cat’s eye.',r:[['chat','French, cat'],['-ant','doing it']],s:'Said of stones, silk and polished wood. Tilt them and the light slides across.',e:'The oiled walnut was *chatoyant* in the low sun.',d:'Find something whose shine moves when you do.',c:['#6b4f1d','#ffefb8'],f:'F',b:'sun'},
+{w:'chiaro|scuro',say:'kee-ar-uh-SKYOOR-oh',k:'noun',m:'Strong light against deep dark, in a picture.',r:[['chiaro','Italian, clear, bright'],['oscuro','Italian, dark']],s:'Painters use it to push a face out of the shadows. So does a fridge at midnight.',e:'One desk lamp, one tired face, perfect *chiaroscuro*.',d:'Light something from one side only and look at it properly.',c:['#16120e','#f3d9a4'],f:'F',b:'glow'},
+{w:'chthon|ic',say:'THON-ik',k:'adjective',m:'Of the underworld, from beneath the earth.',r:[['chthon','Greek, ground, soil'],['-ic','belonging to']],s:'You are allowed to leave the first two letters where they lie.',e:'The drains made a *chthonic* sort of noise.',d:'Go down to the lowest place in your building and use the word there.',c:['#2a0f0a','#ff9a62'],f:'A',b:'rumble'},
+{w:'circum|locu|tion',say:'sur-kum-luh-KYOO-shun',k:'noun',m:'Using many words to avoid the few that would do.',r:[['circum','Latin, around'],['loqui','Latin, to speak'],['-tion','the act of it']],s:'Talking around a thing, in every direction but in.',e:'After ten minutes of *circumlocution* it turned out he had broken the lamp.',d:'Explain something simple without ever naming it.',c:['#d8d3ff','#22154f'],f:'A',b:'orbit'},
+{w:'colly|wobbles',say:'KOL-ee-wob-ulz',k:'noun',m:'An unsettled stomach, often from nerves.',r:[['colic','English, belly pain, probably'],['wobble','English, to shake']],s:'In print since 1823, and never once said with a straight face.',e:'He gets the *collywobbles* before every dentist.',d:'Next time you are nervous, blame these.',c:['#c5d86d','#232b00'],f:'A',b:'wobble'},
+{w:'com|pan|ion',say:'kum-PAN-yun',k:'noun',m:'Someone who keeps you company.',r:[['com-','Latin, with'],['panis','Latin, bread'],['-ion','makes it a noun']],s:'The person you share your bread with. It still works as a test.',e:'A good *companion* does not ask why you brought three sandwiches.',d:'Share something to eat with somebody today.',c:['#e9b872','#331b00'],f:'F',b:'yoke'},
+{w:'curmudgeon',say:'kur-MUJ-un',k:'noun',m:'A bad-tempered person with firm opinions.',r:[['?','many stories, no proof']],s:'There are many guesses about where it came from. All of them would annoy him.',e:'Under the *curmudgeon* there was a man who fed the hedgehogs.',d:'Be one for exactly five minutes, about something tiny.',c:['#4a4e2f','#f7f3d0'],f:'A',b:'rumble'},
+{w:'cynos|ure',say:'SIN-uh-shoor',k:'noun',m:'The thing everybody is looking at.',r:[['kynos','Greek, of a dog'],['oura','Greek, tail']],s:'A dog’s tail. It was the Greek name for the Little Bear, whose tail holds the North Star, and every sailor watched it.',e:'The cake was the *cynosure* of the whole office.',d:'Find the North Star, or whatever your room is steering by.',c:['#0c1440','#fff3b0'],f:'F',b:'glow'},
+{w:'dis|aster',say:'dih-ZAH-ster',k:'noun',m:'Something that goes terribly wrong.',r:[['dis-','Italian, bad, apart'],['astro','Italian, star']],s:'An ill star. It was the sky’s fault before it was yours.',e:'The soufflé was a *disaster*, but a warm one.',d:'Blame one small disaster on the stars today, correctly.',c:['#9b1d20','#ffeadb'],f:'A',b:'domino'},
+{w:'dis|combobul|ate',say:'dis-kum-BOB-yuh-layt',k:'verb',m:'To throw someone into confusion.',r:[['dis-','Latin, apart'],['combobul','nonsense, dressed up as Latin'],['-ate','makes it a verb']],s:'American, from 1834, and a sillier cousin of discompose.',e:'The new coffee machine has *discombobulated* everyone.',d:'After your next muddle, declare yourself recombobulated.',c:['#ff8fab','#3a0014'],f:'A',b:'toss'},
+{w:'eld|ritch',say:'EL-drich',k:'adjective',m:'Weird, ghostly, not of this world.',r:[['elf','English, perhaps'],['riche','Middle English, realm, perhaps']],s:'It may once have meant the land of the elves. H. P. Lovecraft made it popular again.',e:'An *eldritch* light came from under the printer.',d:'Use it about something in the back of the fridge.',c:['#123524','#b7ff9e'],f:'F',b:'ghost'},
+{w:'ep|hemer|al',say:'ih-FEM-er-ul',k:'adjective',m:'Lasting only a short time.',r:[['epi','Greek, on, for'],['hemera','Greek, day'],['-al','belonging to']],s:'Lasting for a day, and no longer. Some flowers and insects take it literally.',e:'His tidy desk was an *ephemeral* thing.',d:'Notice one thing today that will be gone tomorrow.',c:['#ffe5ec','#5c1330'],f:'F',b:'ghost'},
+{w:'equi|nox',say:'EK-wih-noks',k:'noun',m:'One of the two days a year when day and night are about equal.',r:[['aequus','Latin, equal'],['nox','Latin, night']],s:'It comes in March and in September, on its way to somewhere else.',e:'After the *equinox* the evenings started to win.',d:'Look up the date of the next one and write it down.',c:['#2f3e9e','#fff6d6'],f:'A',b:'yoke'},
+{w:'ex|uber|ant',say:'ig-ZYOO-ber-unt',k:'adjective',m:'Overflowing with life and energy.',r:[['ex','Latin, out'],['uber','Latin, udder'],['-ant','doing it']],s:'It is about a cow with so much milk that it runs out by itself.',e:'The dog’s welcome was *exuberant* and slightly wet.',d:'Be exuberant about one very ordinary thing.',c:['#ffb703','#231500'],f:'A',b:'boil'},
+{w:'febr|ile',say:'FEE-brile',k:'adjective',m:'Feverish, or nervously overexcited.',r:[['febris','Latin, fever'],['-ile','belonging to']],s:'Doctors use it for temperatures. Everybody else uses it for deadlines.',e:'There was a *febrile* mood in the queue for the last tickets.',d:'Describe a room with it.',c:['#ff4d4d','#260000'],f:'F',b:'shiver'},
+{w:'flibbertigibbet',say:'FLIB-er-tee-jib-it',k:'noun',m:'A flighty person who never stops chattering.',r:[['flibbertigibbet','English, probably the sound of gossip']],s:'Written down around 1549. Later it was also the name of a devil.',e:'He is a *flibbertigibbet* on the phone and a stone at the table.',d:'Say it out loud five times. You will become one.',c:['#90f1ef','#002b2a'],f:'A',b:'puppet'},
+{w:'formic|ation',say:'for-mih-KAY-shun',k:'noun',m:'The feeling of ants crawling on your skin.',r:[['formica','Latin, ant'],['-ation','the act of it']],s:'Mind the m. A great deal depends on it.',e:'One look at the anthill gave her *formication*.',d:'Say it clearly, to somebody who will mishear it.',c:['#6a040f','#ffdccf'],f:'A',b:'flock'},
+{w:'fug|acious',say:'fyoo-GAY-shus',k:'adjective',m:'Quick to fade or slip away.',r:[['fugere','Latin, to flee'],['-acious','inclined to']],s:'The same root is running in fugitive and refuge.',e:'Nothing is as *fugacious* as a good parking space.',d:'Name the most fugacious part of your day.',c:['#e0fbfc','#16404d'],f:'F',b:'run'},
+{w:'gallimaufry',say:'gal-ih-MAW-free',k:'noun',m:'A jumble of things that do not belong together.',r:[['galimafrée','French, a stew of mixed meats']],s:'It was dinner before it was a drawer.',e:'The bottom drawer holds a *gallimaufry* of keys, string and dead batteries.',d:'Open that drawer and take out one thing.',c:['#f25c05','#200900'],f:'F',b:'boil'},
+{w:'gargoyle',say:'GAR-goil',k:'noun',m:'A carved monster that spits rainwater off a roof.',r:[['gargouille','Old French, from the family of gargle']],s:'A real one is a drainpipe. If it does not gargle, it is only decoration.',e:'He sat at the end of the table like a *gargoyle* with a cold.',d:'Look up at old buildings until you find a face.',c:['#7d8597','#0a0d14'],f:'A',b:'rain'},
+{w:'gloam|ing',say:'GLOH-ming',k:'noun',m:'Dusk, the light between day and night.',r:[['glom','Old English, twilight'],['-ing','makes it a noun']],s:'Related to glow. It should have become glooming by the usual rules, and got lucky.',e:'They walked home in the *gloaming* without a torch.',d:'Leave the lamp off for ten minutes at dusk.',c:['#4b3f72','#ffd8be'],f:'F',b:'dusk'},
+{w:'gobbledygook',say:'GOB-ul-dee-gook',k:'noun',m:'Official language that says nothing.',r:[['gobble','English, the noise of a turkey, probably']],s:'Maury Maverick, a Texas politician, banned it by memo in 1944.',e:'Page two of the contract is pure *gobbledygook*.',d:'Translate one sentence of it into words a turkey would respect.',c:['#d4e157','#262b00'],f:'A',b:'puppet'},
+{w:'gongooz|ler',say:'gon-GOOZ-ler',k:'noun',m:'Someone who idly watches boats, or anything else.',r:[['gawn, gooze','Lincolnshire dialect, to stare, to gape, possibly'],['-er','one who does it']],s:'Canal slang, made popular by a book about narrowboats in 1944.',e:'Every road works has its *gongoozlers*.',d:'Stop and watch someone else’s work for one minute.',c:['#2a9d8f','#001a17'],f:'A',b:'float'},
+{w:'grawlix',say:'GRAW-liks',k:'noun',m:'The symbols that stand for swearing in comics.',r:[['?','made up, perhaps with growl in mind']],s:'Named by the cartoonist Mort Walker in 1964. #@%&! is one.',e:'His reply was one long *grawlix*.',d:'Write one by hand. Spirals and lightning are allowed.',c:['#c9005a','#ffffff'],f:'A',b:'toss'},
+{w:'halcyon',say:'HAL-see-un',k:'adjective, noun',m:'Calm and happy, usually about days gone by. Also, a kingfisher.',r:[['alkyon','Greek, kingfisher']],s:'In the myth the sea is held still for some days each winter, so that the bird can nest.',e:'Those were *halcyon* days, before the group chat.',d:'Say which week of your life you would call halcyon.',c:['#0077b6','#ffffff'],f:'F',b:'float'},
+{w:'hippo|potamus',say:'hip-uh-POT-uh-mus',k:'noun',m:'A very large animal that lives in rivers.',r:[['hippos','Greek, horse'],['potamos','Greek, river']],s:'A river horse, and Danish agrees: flodhest. Nobody involved had looked closely at a horse.',e:'He got into the bath like a *hippopotamus*, and so did the water.',d:'Tell a child what the name means and watch their face.',c:['#8d99ae','#10131c'],f:'A',b:'sink'},
+{w:'horr|ipil|ation',say:'hor-ih-pih-LAY-shun',k:'noun',m:'Hair standing on end. Goosebumps.',r:[['horrere','Latin, to stand on end'],['pilus','Latin, hair'],['-ation','the act of it']],s:'Horror is the same root. The hair moved first and the feeling was named after it.',e:'The last chord gave the whole row *horripilation*.',d:'Find a song that still does it to you.',c:['#caf0f8','#03324a'],f:'F',b:'shiver'},
+{w:'im|broglio',say:'im-BROH-lee-oh',k:'noun',m:'A messy, tangled situation.',r:[['in-','Italian, into'],['broglio','Italian, confusion']],s:'Embroil comes from the same tangle.',e:'The car-sharing rota ended in an *imbroglio*.',d:'Untangle one cable and call it diplomacy.',c:['#b5179e','#ffffff'],f:'F',b:'stuck'},
+{w:'in|souci|ant',say:'in-SOO-see-unt',k:'adjective',m:'Not worried in the least.',r:[['in-','French, not'],['souci','French, worry'],['-ant','doing it']],s:'Not a care, in French, which is the right language for it.',e:'The cat stepped off the broken vase, *insouciant*.',d:'Handle one small problem as if you had not noticed it.',c:['#fcefb4','#40330a'],f:'F',b:'stroll'},
+{w:'interro|bang',say:'in-TERR-uh-bang',k:'noun',m:'A question mark and an exclamation mark in one: ‽',r:[['interrogation','the question mark'],['bang','printers’ slang for an exclamation mark']],s:'An American advertising man, Martin Speckter, proposed it in 1962. You did what‽',e:'“You painted it before you glued it” deserves an *interrobang*.',d:'Use one by hand today.',c:['#111111','#ffe94d'],f:'A',b:'leap'},
+{w:'jentacul|ar',say:'jen-TAK-yuh-lur',k:'adjective',m:'To do with breakfast, especially an early one.',r:[['ientaculum','Latin, breakfast'],['-ar','belonging to']],s:'It gives cold pizza the dignity it needs.',e:'He stood at the sink for his *jentacular* biscuit.',d:'Announce breakfast with it tomorrow.',c:['#ffd97d','#3a2200'],f:'F',b:'sun'},
+{w:'jugger|naut',say:'JUG-er-nawt',k:'noun',m:'A huge force that crushes whatever is in its way.',r:[['jagat','Sanskrit, world'],['natha','Sanskrit, lord']],s:'Jagannath, lord of the universe, rides through Puri in India on a giant wagon pulled by crowds. Once it rolls, it rolls.',e:'The toddler came through the kitchen like a *juggernaut*.',d:'Name something you have set rolling and cannot stop.',c:['#3d0c02','#ffcb69'],f:'A',b:'sink'},
+{w:'kakisto|cracy',say:'kak-ih-STOK-ruh-see',k:'noun',m:'Government by the worst people for the job.',r:[['kakistos','Greek, worst'],['-kratia','Greek, rule']],s:'The opposite of aristocracy, which was meant to be rule by the best.',e:'The allotment committee had become a *kakistocracy*.',d:'Try to go one news bulletin without needing it.',c:['#bc3908','#ffffff'],f:'A',b:'domino'},
+{w:'ker|fuffle',say:'ker-FUF-ul',k:'noun',m:'A fuss about not very much.',r:[['ker-','an extra bump at the front'],['fuffle','Scots, probably']],s:'Scots has it as curfuffle.',e:'There was a small *kerfuffle* over the window seat.',d:'Downgrade one crisis to a kerfuffle.',c:['#a0e8af','#052e16'],f:'A',b:'flock'},
+{w:'lachrym|ose',say:'LAK-rih-mohs',k:'adjective',m:'Tearful, or likely to make you so.',r:[['lacrima','Latin, tear'],['-ose','full of']],s:'Full of tears, to the brim.',e:'It was a *lachrymose* sort of film, so we bought extra napkins.',d:'Chop an onion and use the word.',c:['#90b8d8','#0a2236'],f:'F',b:'rain'},
+{w:'lagniappe',say:'LAN-yap',k:'noun',m:'A little extra, given for nothing.',r:[['yapay','Quechua, to add']],s:'From the Andes, through Spanish, to the shops of Louisiana, where the thirteenth bun is free.',e:'He put in two extra screws as a *lagniappe*.',d:'Give somebody a bit more than they asked for.',c:['#e76f51','#220600'],f:'F',b:'leap'},
+{w:'limer|ence',say:'LIM-er-uns',k:'noun',m:'Being helplessly infatuated with somebody.',r:[['limer','nothing at all, it just sounded right'],['-ence','the state of it']],s:'The psychologist Dorothy Tennov picked it in the 1970s because it had no roots and no history.',e:'It was not love yet, it was *limerence* and bad sleep.',d:'Remember your worst case, and be kind to that person.',c:['#ff99c8','#4a0026'],f:'F',b:'rosy'},
+{w:'limin|al',say:'LIM-ih-nul',k:'adjective',m:'On the threshold, between one thing and the next.',r:[['limen','Latin, doorstep, threshold'],['-al','belonging to']],s:'Airports, stairwells and the days after Christmas.',e:'The week had a *liminal* feel, neither holiday nor work.',d:'Stand in a doorway for a moment and belong to neither room.',c:['#dad7cd','#2b3a2b'],f:'F',b:'dusk'},
+{w:'logo|rrhea',say:'log-uh-REE-uh',k:'noun',m:'Talking far too much.',r:[['logos','Greek, word'],['rhoia','Greek, a flowing']],s:'Yes, built just like the other one.',e:'Coffee gives him *logorrhea* and a second coffee makes it worse.',d:'Stop one sentence early today.',c:['#b08968','#1f0f00'],f:'A',b:'long'},
+{w:'lun|atic',say:'LOO-nuh-tik',k:'noun, adjective',m:'An old, unkind word for a mad person. Now mostly for drivers.',r:[['luna','Latin, moon'],['-atic','affected by']],s:'Moonstruck. People believed that the changing moon drove some minds in and out with it.',e:'Some *lunatic* had parked across both spaces.',d:'Check the moon tonight before you blame it.',c:['#22223b','#f2e9e4'],f:'F',b:'moon'},
+{w:'lyc|anthrope',say:'LY-kun-throhp',k:'noun',m:'A werewolf.',r:[['lykos','Greek, wolf'],['anthropos','Greek, human']],s:'Wolf person. English did the same with werewolf, where the were means man.',e:'He is no morning person, more of a *lycanthrope*.',d:'Howl once. Outdoors is best.',c:['#1b1b2f','#e0e0ff'],f:'A',b:'moon'},
+{w:'mal|aprop|ism',say:'MAL-uh-prop-iz-um',k:'noun',m:'Using the wrong word because it sounds like the right one.',r:[['mal','French, badly'],['à propos','French, to the point'],['-ism','makes it a thing']],s:'Mrs Malaprop does it all through a play from 1775. Somebody is “as headstrong as an allegory on the banks of the Nile”.',e:'“For all intensive purposes” is a fine *malapropism*.',d:'Collect one this week. Do not correct it.',c:['#f8961e','#241000'],f:'F',b:'forget'},
+{w:'maudlin',say:'MAWD-lin',k:'adjective',m:'Tearfully sentimental, often after a drink.',r:[['Maudelen','Middle English, Mary Magdalene']],s:'Painters nearly always showed Mary Magdalene weeping. Her name wore down into this.',e:'By eleven he was *maudlin* about his first bicycle.',d:'Allow yourself one maudlin minute about an old object.',c:['#6d597a','#ffeef2'],f:'F',b:'sink'},
+{w:'melli|flu|ous',say:'mel-IF-loo-us',k:'adjective',m:'Sweet and smooth to listen to.',r:[['mel','Latin, honey'],['fluere','Latin, to flow'],['-ous','full of']],s:'It flows like honey. Say it slowly and it does.',e:'The satnav had a *mellifluous* voice and no idea where we were.',d:'Listen for the most mellifluous voice you hear today.',c:['#f6ae2d','#2e1a00'],f:'F',b:'float'},
+{w:'meta|noia',say:'met-uh-NOY-uh',k:'noun',m:'A deep change of mind.',r:[['meta','Greek, after'],['noein','Greek, to think']],s:'An afterthought, but one that turns you around.',e:'He called it *metanoia*. She called it finally listening.',d:'Name one thing you have truly changed your mind about.',c:['#4a6e43','#ffffff'],f:'F',b:'invert'},
+{w:'mondegreen',say:'MON-dih-green',k:'noun',m:'A misheard lyric that makes its own kind of sense.',r:[['Lady Mondegreen','who was never there']],s:'In a Scottish ballad they killed the earl “and laid him on the green”. Sylvia Wright heard “and Lady Mondegreen”, and said so in print in 1954.',e:'I sang the *mondegreen* for twenty years and I prefer it.',d:'Confess your own.',c:['#43aa8b','#00201a'],f:'F',b:'forget'},
+{w:'mus|cle',say:'MUS-ul',k:'noun',m:'The part of you that does the pulling.',r:[['mus','Latin, mouse'],['-culus','Latin, little']],s:'A little mouse. Bend your arm and watch it run under the skin.',e:'I found a *muscle* on the stairs that I had not used since school.',d:'Flex, and introduce somebody to your mouse.',c:['#ef476f','#20000a'],f:'A',b:'puff'},
+{w:'ne|fari|ous',say:'nih-FAIR-ee-us',k:'adjective',m:'Wicked, and up to something.',r:[['ne-','Latin, not'],['fas','Latin, what the gods allow'],['-ous','full of']],s:'Against the law of the gods, never mind the local one.',e:'The children were quiet, for *nefarious* reasons.',d:'Do something harmless in a nefarious way.',c:['#240046','#ffb3ff'],f:'A',b:'flock'},
+{w:'nid|ific|ate',say:'NID-ih-fih-kayt',k:'verb',m:'To build a nest.',r:[['nidus','Latin, nest'],['facere','Latin, to make'],['-ate','makes it a verb']],s:'Birds do it in spring. People do it with blankets.',e:'She had *nidificated* on the sofa by six.',d:'Build one tonight, properly, with the good pillow.',c:['#a68a64','#1c1200'],f:'F',b:'lie'},
+{w:'nost|algia',say:'nos-TAL-juh',k:'noun',m:'A sweet ache for the past.',r:[['nostos','Greek, a return home'],['algos','Greek, pain']],s:'Coined in 1688 as a medical name for homesickness. It hurt for a place before it hurt for a time.',e:'One smell of floor polish, and the *nostalgia* had him by the collar.',d:'Smell something from your childhood on purpose.',c:['#d4a373','#2f1500'],f:'F',b:'ghost'},
+{w:'numin|ous',say:'NYOO-mih-nus',k:'adjective',m:'Filled with a sense of something holy or far beyond you.',r:[['numen','Latin, a god’s will, a nod'],['-ous','full of']],s:'It may begin with a nod of the head. When a god nodded, that was the decision.',e:'The empty church had something *numinous* about it, and a draught.',d:'Go somewhere quiet and large for five minutes.',c:['#10002b','#ffe8a3'],f:'F',b:'glow'},
+{w:'oneir|ic',say:'oh-NY-rik',k:'adjective',m:'Of dreams, or like one.',r:[['oneiros','Greek, dream'],['-ic','belonging to']],s:'Use it for films in which nobody explains the horse.',e:'The airport at four in the morning was entirely *oneiric*.',d:'Write down one line of tonight’s dream before you move.',c:['#5e60ce','#ffffff'],f:'F',b:'float'},
+{w:'orrery',say:'OR-er-ee',k:'noun',m:'A clockwork model of the planets.',r:[['Orrery','the title of an Irish earl']],s:'Named after the Earl of Orrery, who had one made for him. The maker got paid.',e:'The kitchen ran like an *orrery*, with her in the middle.',d:'Arrange some fruit as the solar system. Explain it to someone.',c:['#1d2d44','#f0c987'],f:'A',b:'orbit'},
+{w:'oxy|moron',say:'ok-see-MOR-on',k:'noun',m:'Two words that contradict each other, side by side.',r:[['oxys','Greek, sharp'],['moros','Greek, dull, foolish']],s:'Sharp-dull. The word is one itself.',e:'“Working holiday” is an *oxymoron* he has fallen for twice.',d:'Find one on a package or a sign.',c:['#ffbe0b','#1a1200'],f:'A',b:'yoke'},
+{w:'palin|drome',say:'PAL-in-drohm',k:'noun',m:'A word or line that reads the same both ways.',r:[['palin','Greek, back again'],['dromos','Greek, a running']],s:'Running back again. In Danish there is a red one: rød dør.',e:'Her name is Anna, a *palindrome* and proud of it.',d:'Find one longer than five letters.',c:['#3a86ff','#00081f'],f:'A',b:'ox'},
+{w:'pan|demon|ium',say:'pan-dih-MOH-nee-um',k:'noun',m:'Wild uproar.',r:[['pan','Greek, all'],['daimonion','Greek, a spirit, later a demon'],['-ium','a Latin ending']],s:'The capital of hell in Milton’s Paradise Lost. All the demons, under one roof.',e:'Someone said ice cream, and there was *pandemonium*.',d:'Visit a supermarket today and use the word honestly.',c:['#d00000','#ffffff'],f:'A',b:'boil'},
+{w:'par|eidol|ia',say:'pa-ry-DOH-lee-uh',k:'noun',m:'Seeing faces in things that have none.',r:[['para','Greek, beside'],['eidolon','Greek, image'],['-ia','a condition']],s:'Sockets are usually shocked. Cars are usually cross.',e:'Thanks to *pareidolia*, I apologised to a coat.',d:'Photograph the best face you find that is not a face.',c:['#ffddd2','#4a1c12'],f:'F',b:'puppet'},
+{w:'pen|insula',say:'puh-NIN-syuh-luh',k:'noun',m:'Land with water on nearly every side.',r:[['paene','Latin, almost'],['insula','Latin, island']],s:'Almost an island. Jutland is one, and is fine about it.',e:'He sat on a *peninsula* of carpet in a sea of Lego.',d:'Stand on one, or build one in your mashed potatoes.',c:['#48cae4','#001f29'],f:'F',b:'almost'},
+{w:'peri|helion',say:'pe-rih-HEE-lee-un',k:'noun',m:'The point in an orbit that is closest to the sun.',r:[['peri','Greek, around, near'],['helios','Greek, sun']],s:'Ours comes in early January. We are nearest the sun in the middle of winter, and it does not help.',e:'He reached his *perihelion* with the fire and had to move his chair back.',d:'In the first days of January, tell someone how close the sun is.',c:['#fb8500','#1f0a00'],f:'A',b:'orbit'},
+{w:'per|spic|acious',say:'pur-spih-KAY-shus',k:'adjective',m:'Quick to see what is really going on.',r:[['per','Latin, through'],['specere','Latin, to look'],['-acious','inclined to']],s:'Somebody who looks through things, and probably through you.',e:'The *perspicacious* child asked why the present had our own price tag on it.',d:'Notice one thing today that nobody else has mentioned.',c:['#e8f7ee','#14452f'],f:'F',b:'clear'},
+{w:'philtrum',say:'FIL-trum',k:'noun',m:'The little groove between your nose and your upper lip.',r:[['philtron','Greek, a love charm']],s:'The Greeks used one word for the dimple and for a love potion.',e:'There was cocoa in his *philtrum* and all over the evidence.',d:'Find yours. Now you know its name for good.',c:['#ffc8dd','#4f0d2b'],f:'F',b:'rosy'},
+{w:'plan|et',say:'PLAN-it',k:'noun',m:'A large body that goes round a star.',r:[['planasthai','Greek, to wander'],['-etes','Greek, one who does it']],s:'A wanderer. The other stars kept their places and these ones would not.',e:'There is no *planet* on which that counts as tidy.',d:'Find a wanderer tonight. It will not twinkle much.',c:['#023e8a','#caf0f8'],f:'A',b:'orbit'},
+{w:'pogono|trophy',say:'poh-guh-NOT-ruh-fee',k:'noun',m:'Growing and looking after a beard.',r:[['pogon','Greek, beard'],['trophe','Greek, nourishment']],s:'No prize is involved. The trophy here is feeding.',e:'He has taken up *pogonotrophy*, and soup is now a problem.',d:'Congratulate someone on theirs.',c:['#582f0e','#ffe6c7'],f:'A',b:'long'},
+{w:'pro|crastin|ate',say:'proh-KRASS-tih-nayt',k:'verb',m:'To put it off.',r:[['pro','Latin, forward'],['crastinus','Latin, of tomorrow'],['-ate','makes it a verb']],s:'Forward it to tomorrow. The Romans had tomorrow too, and used it the same way.',e:'I *procrastinated* so well that the problem went away.',d:'Do one small thing now that you had saved for tomorrow.',c:['#bde0fe','#12304d'],f:'F',b:'lie'},
+{w:'pulchri|tude',say:'PUL-krih-tyood',k:'noun',m:'Beauty.',r:[['pulcher','Latin, beautiful'],['-tude','the state of it']],s:'It must be the least beautiful word anybody has made for it.',e:'She stood back to admire the *pulchritude* of the new shed.',d:'Compliment something with it and explain quickly.',c:['#606c38','#fefae0'],f:'A',b:'rosy'},
+{w:'pusill|anim|ous',say:'pyoo-sih-LAN-ih-mus',k:'adjective',m:'Timid in a small, shabby way.',r:[['pusillus','Latin, very small'],['animus','Latin, spirit'],['-ous','full of']],s:'Tiny-souled. The big-souled version is magnanimous.',e:'It was a *pusillanimous* email, sent at five on a Friday.',d:'Do the thing you have been slightly afraid of. A small one will do.',c:['#e9d8a6','#3a2a00'],f:'A',b:'shiver'},
+{w:'quarant|ine',say:'KWOR-un-teen',k:'noun, verb',m:'Keeping someone apart in case they are carrying a disease.',r:[['quaranta','Italian, forty'],['-ina','Italian, about that many']],s:'Forty days, counted out in port before a ship’s crew could come ashore.',e:'The new cheese was put in *quarantine* on the balcony.',d:'Put one bad idea in quarantine and see if it survives.',c:['#ffd60a','#1c1600'],f:'A',b:'stuck'},
+{w:'rhino|ceros',say:'ry-NOSS-er-us',k:'noun',m:'A big grey animal with a horn on its nose.',r:[['rhis','Greek, nose'],['keras','Greek, horn']],s:'Nose horn. Danish calls it exactly that: næsehorn.',e:'He has the tact of a *rhinoceros* and better skin.',d:'Name one thing today as plainly as the Greeks did here.',c:['#6c757d','#ffffff'],f:'A',b:'rumble'},
+{w:'rigmarole',say:'RIG-muh-rohl',k:'noun',m:'A long, fussy procedure.',r:[['ragman roll','English, a long list, a catalogue']],s:'A ragman roll was a long legal document. Reading one out must have felt like this.',e:'You go through the whole *rigmarole* and then need a different form.',d:'Cut one step out of a rigmarole you own.',c:['#ccd5ae','#263011'],f:'F',b:'long'},
+{w:'sabot|age',say:'SAB-uh-tahzh',k:'noun, verb',m:'Breaking something on purpose, from the inside.',r:[['sabot','French, a wooden shoe'],['-age','the act of it']],s:'The tale is that workers threw their clogs into the machines. The clog is real. The throwing is disputed.',e:'The printer jam looked like *sabotage*.',d:'Sabotage one of your own bad habits.',c:['#343a40','#ffb703'],f:'A',b:'toss'},
+{w:'seleno|graphy',say:'sel-ih-NOG-ruh-fee',k:'noun',m:'Mapping the surface of the moon.',r:[['selene','Greek, the moon'],['graphein','Greek, to write, to draw']],s:'Geography, moved upstairs.',e:'He took up *selenography* because the neighbours had better curtains than view.',d:'Look at the moon and draw what you really see, badly.',c:['#495057','#fff7d6'],f:'F',b:'moon'},
+{w:'serendip|ity',say:'seh-run-DIP-ih-tee',k:'noun',m:'Finding something good while looking for something else.',r:[['Serendip','an old name for Sri Lanka'],['-ity','the state of being so']],s:'Horace Walpole made it in 1754 from a Persian tale, The Three Princes of Serendip, who kept finding things they were not looking for.',e:'I went in for tape and came out with a lathe, by *serendipity*.',d:'Take a wrong turn and see what turns up.',c:['#80ed99','#00301a'],f:'F',b:'leap'},
+{w:'sinister',say:'SIN-iss-ter',k:'adjective',m:'Seeming to threaten harm.',r:[['sinister','Latin, on the left']],s:'It only meant the left hand. The left-handed have been owed an apology since Rome.',e:'There was something *sinister* about how well the children behaved.',d:'Ask a left-handed person what else is against them. Take notes.',c:['#14080e','#ff4d6d'],f:'F',b:'sink'},
+{w:'skeuo|morph',say:'SKYOO-uh-morf',k:'noun',m:'A design that keeps a detail it no longer needs.',r:[['skeuos','Greek, vessel, implement'],['morphe','Greek, form']],s:'The save icon is still a floppy disk. Some electric candles have plastic drips.',e:'Those rivets hold nothing, they are a *skeuomorph*.',d:'Find one in your house. Lamps are a good place to start.',c:['#c0c999','#1f240d'],f:'A',b:'ghost'},
+{w:'sol|stice',say:'SOL-stiss',k:'noun',m:'The longest day of the year, or the shortest.',r:[['sol','Latin, sun'],['sistere','Latin, to stand still']],s:'The sun stands still. For a few days it rises and sets in nearly the same place, and then turns back.',e:'After the winter *solstice* every day is a small win.',d:'Mark where the sun sets from your window. Check again in a month.',c:['#ffba08','#2b1200'],f:'F',b:'sun'},
+{w:'somno|lent',say:'SOM-nuh-lunt',k:'adjective',m:'Sleepy, or making you so.',r:[['somnus','Latin, sleep'],['-lentus','Latin, full of']],s:'Full of sleep, like a cat in a window.',e:'The radiator and the lecture were equally *somnolent*.',d:'Have a nap and give it its proper adjective.',c:['#cdb4db','#2e1440'],f:'F',b:'lie'},
+{w:'squi|rrel',say:'SKWIRR-ul',k:'noun',m:'A small tree-climber with a large tail.',r:[['skia','Greek, shadow'],['oura','Greek, tail']],s:'Shadow-tail. An animal that sits in its own shade.',e:'He hides chocolate like a *squirrel* and forgets where.',d:'Greet the next one as Shadow-tail.',c:['#bb3e03','#ffffff'],f:'A',b:'leap'},
+{w:'sternut|ation',say:'stur-nyoo-TAY-shun',k:'noun',m:'A sneeze.',r:[['sternutare','Latin, to sneeze, hard and often'],['-ation','the act of it']],s:'The Latin was probably shaped by the noise.',e:'The sunlight brought on a violent *sternutation*.',d:'After the next sneeze, name it. Then say bless you.',c:['#e2f89c','#2a3800'],f:'A',b:'leap'},
+{w:'super|cili|ous',say:'soo-per-SIL-ee-us',k:'adjective',m:'Looking down on everybody.',r:[['super','Latin, above'],['cilium','Latin, eyelid'],['-ous','full of']],s:'What is above the eyelid is the eyebrow. This word is one raised eyebrow.',e:'The waiter gave the trainers a *supercilious* glance.',d:'Practise it in the mirror, one side at a time.',c:['#e0b1cb','#2b0a2e'],f:'F',b:'puff'},
+{w:'tatter|demalion',say:'tat-er-dih-MAY-lee-un',k:'noun',m:'A person in ragged clothes.',r:[['tatter','English, a rag'],['?','nobody knows']],s:'Around since about 1608. The first half is torn and the second half is missing.',e:'He came back from the garden a happy *tatterdemalion*.',d:'Wear the jumper with the hole and be proud of it.',c:['#7f5539','#fff1de'],f:'F',b:'wobble'},
+{w:'tergi|vers|ate',say:'TUR-jih-vur-sayt',k:'verb',m:'To dodge the question, or change sides.',r:[['tergum','Latin, back'],['versare','Latin, to turn'],['-ate','makes it a verb']],s:'To turn your back, over and over.',e:'Asked who ate it, he *tergiversated* with crumbs on his chin.',d:'Give one straight answer where you would usually do this.',c:['#ff9770','#2b0b00'],f:'A',b:'ox'},
+{w:'thalass|ic',say:'thuh-LASS-ik',k:'adjective',m:'Of the sea.',r:[['thalassa','Greek, sea'],['-ic','belonging to']],s:'The Greek word is probably older than Greek itself, borrowed from people who were there first.',e:'The bathroom had gone fully *thalassic* by the time he found the tap.',d:'Go and look at some, if you can. A harbour counts.',c:['#003f5c','#a8f0e6'],f:'F',b:'float'},
+{w:'tintinnabul|ation',say:'tin-tih-nab-yuh-LAY-shun',k:'noun',m:'The ringing of bells.',r:[['tintinnabulum','Latin, a bell'],['-ation','the act of it']],s:'Another word made from its own noise. Edgar Allan Poe rang it in his poem The Bells.',e:'The bottle bank gave out a cheerful *tintinnabulation*.',d:'Tap three glasses and find the best one.',c:['#fff3b0','#4a2c00'],f:'F',b:'rope'},
+{w:'tri|via',say:'TRIV-ee-uh',k:'noun',m:'Small facts of no importance.',r:[['tres','Latin, three'],['via','Latin, road']],s:'The place where three roads meet, which is where the gossip was.',e:'His head is full of *trivia*, and so, by now, is mine.',d:'Trade one useless fact with somebody.',c:['#4361ee','#ffffff'],f:'A',b:'branch'},
+{w:'umbr|ella',say:'um-BREL-uh',k:'noun',m:'The thing you left on the train.',r:[['umbra','Latin, shadow, shade'],['-ella','Italian, little']],s:'A little shade. It was for the sun, until it moved north.',e:'The *umbrella* turned inside out and he carried on as if it had not.',d:'Use one as a shadow on the next sunny day.',c:['#2b2d42','#ffd166'],f:'F',b:'rain'},
+{w:'vesper|tine',say:'VES-per-tyne',k:'adjective',m:'Of the evening.',r:[['vesper','Latin, evening'],['-tine','belonging to']],s:'Flowers that open in the evening are vespertine. So are some people.',e:'She is *vespertine* and should not be spoken to before noon.',d:'Do one thing this evening that you usually do in the morning.',c:['#3c1642','#ffc6a5'],f:'F',b:'dusk'},
+{w:'vulp|ine',say:'VUL-pine',k:'adjective',m:'Like a fox.',r:[['vulpes','Latin, fox'],['-ine','belonging to']],s:'Canine, feline, bovine, and this one, slipping out at the back.',e:'He had a *vulpine* smile and somebody else’s pen.',d:'Look for the most vulpine face on your way home.',c:['#d9480f','#1a0500'],f:'F',b:'run'},
+{w:'widder|shins',say:'WID-er-shinz',k:'adverb',m:'Anticlockwise, the unlucky way round.',r:[['wedder','Middle Low German, against'],['sin','German, direction, way']],s:'Against the way of things. No shins are involved.',e:'He stirred the soup *widdershins* and blamed the recipe.',d:'Walk once around something the wrong way. See what happens.',c:['#52796f','#ffffff'],f:'A',b:'invert'},
+{w:'wind|ow',say:'WIN-doh',k:'noun',m:'A hole in the wall that lets in light.',r:[['vindr','Old Norse, wind'],['auga','Old Norse, eye']],s:'A wind-eye. Danish vindue is the same word, with the eye worn down.',e:'He opened a *window* and let the weather have an opinion.',d:'Look out of one for a full minute without a phone.',c:['#a2d2ff','#0b2545'],f:'F',b:'clear'},
+{w:'zenith',say:'ZEN-ith',k:'noun',m:'The highest point, straight above your head.',r:[['samt ar-ras','Arabic, the way over the head']],s:'Only the way got through. The head was lost in medieval Latin.',e:'He reached his *zenith* as a goalkeeper at the age of nine.',d:'Lie on your back outside and look at yours.',c:['#f1faee','#1d3557'],f:'A',b:'puff'},
+{w:'zephyr',say:'ZEF-er',k:'noun',m:'A soft, light breeze.',r:[['zephyros','Greek, the west wind']],s:'The Greeks gave each wind a god. Zephyros was the mild one.',e:'Not a *zephyr* stirred, and the barbecue smoke chose him.',d:'Hold up a wet finger and name what you feel.',c:['#d8f3dc','#1b4332'],f:'F',b:'whisper'},
+{w:'nycht|hemer|on',say:'nik-THEE-mer-on',k:'noun',m:'A full day and night together.',r:[['nyx','Greek, night'],['hemera','Greek, day'],['-on','makes it a noun']],s:'English says day for the light half and for the whole thing. Danish has its own word for the whole: døgn.',e:'The print took a *nychthemeron* and failed at the end.',d:'Use it once in place of twenty-four hours.',c:['#0b132b','#ffc857'],f:'A',b:'yoke'},
+{w:'aster|isk',say:'AS-tuh-risk',k:'noun',m:'The little star that says there is a catch.',r:[['aster','Greek, star'],['-iskos','Greek, little']],s:'A small star, in the sky or at the bottom of the contract.',e:'Free delivery, said the van, and the *asterisk* said the rest.',d:'Find one today and read what it is hiding.',c:['#1d1a4b','#ffd84a'],f:'A',b:'spin'},
+{w:'astro|naut',say:'AS-truh-nawt',k:'noun',m:'Someone who travels in space.',r:[['astron','Greek, star'],['nautes','Greek, sailor']],s:'A star sailor. The word is older than the job.',e:'He crossed the icy car park like an *astronaut*.',d:'Walk across one room as if gravity were optional.',c:['#0b0d1c','#c9d6ff'],f:'A',b:'drift'},
+{w:'bamboozle',say:'bam-BOO-zul',k:'verb',m:'To trick someone, or to confuse them completely.',r:[['bam','English slang, to trick or con, and nobody can take it further']],s:'It has been fooling dictionaries since around 1700.',e:'The self-checkout has *bamboozled* a better man than me.',d:'Bamboozle someone harmlessly, then own up.',c:['#7ae04b','#0f2600'],f:'A',b:'wobble'},
+{w:'bathos',say:'BAY-thoss',k:'noun',m:'A sudden drop from the grand to the silly.',r:[['bathos','Greek, depth']],s:'Alexander Pope gave it this job in the 1720s, to make fun of poets who aimed high and landed low.',e:'He gave his life, his heart and his parking permit, which is pure *bathos*.',d:'Start one sentence today nobly. End it with a sandwich.',c:['#0e5e6f','#e8fbff'],f:'F',b:'sink'},
+{w:'biblio|klept',say:'BIB-lee-oh-klept',k:'noun',m:'A person who steals books.',r:[['biblion','Greek, book'],['kleptes','Greek, thief']],s:'Most of them call it borrowing.',e:'My brother is a *biblioklept* with excellent taste.',d:'Return a book you have had for far too long.',c:['#5a1a1a','#ffe2c2'],f:'F',b:'steal'},
+{w:'blather|skite',say:'BLATH-er-skyt',k:'noun',m:'Someone who talks a great deal of nonsense.',r:[['blather','Scots, to talk nonsense'],['skite','Scots, a contemptible person, or something ruder']],s:'An insult in two halves, and both of them count.',e:'The radio had some *blatherskite* on about the moon.',d:'Listen to one all the way through. Count the facts.',c:['#ff6f4e','#2a0800'],f:'A',b:'boil'},
+{w:'bumber|shoot',say:'BUM-ber-shoot',k:'noun',m:'An umbrella.',r:[['bumber','umbrella, mangled, probably'],['shoot','the chute from parachute, probably']],s:'It sounds very British. It is American slang.',e:'Take a *bumbershoot*, the sky looks undecided.',d:'Ask someone to pass you theirs and keep a straight face.',c:['#2456a6','#ffeef5'],f:'A',b:'puff'},
+{w:'clue',say:'KLOO',k:'noun',m:'Something that helps you work out the rest.',r:[['clew','English, a ball of thread']],s:'Theseus unrolled one on his way into the labyrinth and followed it back out. That is what a clue was.',e:'The biscuit crumbs were a *clue*.',d:'Leave one for somebody to find.',c:['#f3e3c3','#5a1f00'],f:'F',b:'long'},
+{w:'cockalorum',say:'kok-uh-LOR-um',k:'noun',m:'A small man with a very big opinion of himself.',r:[['cock','English, a rooster, probably, with a fake Latin tail']],s:'Dutch has a rival claim: kockeloeren, the noise a rooster makes.',e:'The new manager is a bit of a *cockalorum*.',d:'Spot one strutting. Pigeons count.',c:['#c4161c','#fff1c9'],f:'A',b:'puff'},
+{w:'crapul|ous',say:'KRAP-yuh-lus',k:'adjective',m:'Ill from too much food or drink.',r:[['crapula','Latin, drunkenness, from the Greek for a hangover'],['-ous','full of']],s:'It has nothing to do with the word you are thinking of. It only feels that way.',e:'Boxing Day found the whole family *crapulous*.',d:'Save it for the morning after. You will know which one.',c:['#a3a847','#1f2100'],f:'F',b:'lie'},
+{w:'dai|sy',say:'DAY-zee',k:'noun',m:'A small white flower with a yellow middle.',r:[['daeg','Old English, day'],['eage','Old English, eye']],s:'The day’s eye. It opens in the morning and shuts at night.',e:'One *daisy* had got through the asphalt.',d:'Look for one. If it is winter, look for anything still open.',c:['#fff6e0','#8a5a00'],f:'F',b:'bloom'},
+{w:'decim|ate',say:'DESS-ih-mayt',k:'verb',m:'To destroy a large part of something.',r:[['decimus','Latin, tenth'],['-ate','makes it a verb']],s:'Roman army punishment: one man in ten, picked by lot. Somebody will bring this up whenever you use it.',e:'The children *decimated* the biscuits, and then the other nine tenths.',d:'Decimate a chore. Do exactly one tenth of it.',c:['#3f3f46','#ffe14d'],f:'A',b:'third'},
+{w:'dis|gruntle|d',say:'dis-GRUN-tuld',k:'adjective',m:'Annoyed, and letting it show.',r:[['dis-','here it means very much'],['gruntle','English, to grumble, to grunt'],['-d','makes it done already']],s:'Gruntled came later, as a joke, for people who are fine.',e:'The cat was *disgruntled* to find the chair occupied.',d:'Ask someone if they are gruntled.',c:['#6d2e46','#ffe3ee'],f:'A',b:'rumble'},
+{w:'d|or|d',say:'DORD',k:'noun',m:'Density, according to one dictionary and nobody else.',r:[['D','a capital'],['or','or'],['d','a small one']],s:'A note reading “D or d”, short for density, was filed as a word by mistake. It got into Webster’s in 1934.',e:'The fruit cake had remarkable *dord*.',d:'Use it with total confidence. It was in the dictionary.',c:['#141a17','#7dffb0'],f:'A',b:'stuck'},
+{w:'en|thus|iasm',say:'in-THYOO-zee-az-um',k:'noun',m:'Eager, lively interest.',r:[['en','Greek, in'],['theos','Greek, god'],['-iasm','the state of it']],s:'Having a god inside you. It started out as something closer to possession.',e:'She sorted the screws with worrying *enthusiasm*.',d:'Show some for a thing most people find dull.',c:['#ff4f00','#1f0800'],f:'A',b:'boil'},
+{w:'ex|ped|ite',say:'EK-spuh-dyt',k:'verb',m:'To make something happen faster.',r:[['ex','Latin, out'],['pes','Latin, foot'],['-ite','makes it a verb']],s:'To get your foot out of the trap. Its opposite is impede, where the foot goes in.',e:'He tried to *expedite* the kettle by staring at it.',d:'Free one thing that has been stuck all week.',c:['#00b4d8','#001b24'],f:'A',b:'run'},
+{w:'gobe|mouche',say:'GOB-moosh',k:'noun',m:'Someone who will believe anything.',r:[['gober','French, to swallow whole'],['mouche','French, fly']],s:'A fly swallower, from having the mouth open all the time.',e:'I told him it was seedless, and the *gobemouche* bought three.',d:'Check one thing you have been repeating for years.',c:['#cfe04a','#2a2f00'],f:'F',b:'leap'},
+{w:'good|bye',say:'good-BY',k:'interjection, noun',m:'What you say when you leave.',r:[['God','it turned to good by copying good night'],['be with ye','worn down to bye']],s:'God be with ye, said faster and faster for a few hundred years.',e:'They said *goodbye* four times and then walked the same way.',d:'Say the whole thing to somebody once, slowly.',c:['#f7c6d9','#47102b'],f:'F',b:'ghost'},
+{w:'gorgon|ize',say:'GOR-guh-nyz',k:'verb',m:'To freeze someone with a look.',r:[['Gorgon','Greek myth, one look and you were stone'],['-ize','to do it to someone']],s:'Medusa did it with snakes for hair. Librarians manage without.',e:'She *gorgonized* the man who answered his phone.',d:'Try it on someone who jumps a queue.',c:['#2e5339','#f0ffcf'],f:'F',b:'shun'},
+{w:'gymn|asium',say:'jim-NAY-zee-um',k:'noun',m:'A big room for exercise.',r:[['gymnos','Greek, naked'],['-asion','the place for it']],s:'Greek athletes trained with nothing on. Modern ones have rules about shoes.',e:'The *gymnasium* smelled of rubber and old defeats.',d:'Tell someone who is off to the gym what it means.',c:['#ffd3a8','#4a1c00'],f:'A',b:'leap'},
+{w:'hand|i|cap',say:'HAN-dee-kap',k:'noun',m:'Something that makes it harder for you, or a head start for the others.',r:[['hand','English'],['i','what is left of in'],['cap','English, the hat']],s:'Hand in cap was a way of trading. Both sides put money in a cap, and an umpire evened out the deal.',e:'His golf *handicap* is mostly his golf.',d:'Give someone a head start today, and tell them so.',c:['#1b7f5c','#ffffff'],f:'A',b:'yoke'},
+{w:'hobbledehoy',say:'HOB-ul-dee-hoy',k:'noun',m:'An awkward youth, all elbows.',r:[['?','plenty of guesses, no proof']],s:'Not a boy any more and not yet a man, according to everyone who has to feed one.',e:'A *hobbledehoy* unfolded himself from the back seat.',d:'Remember yourself as one. Be kind about it.',c:['#ffb3c1','#590d22'],f:'A',b:'puppet'},
+{w:'im|pede',say:'im-PEED',k:'verb',m:'To get in the way of someone or something.',r:[['in','Latin, in'],['pes','Latin, foot']],s:'To shackle the feet. The Romans called an army’s baggage impedimenta.',e:'A pram, two dogs and a cello *impeded* our progress.',d:'Move one thing you keep stepping over.',c:['#93a0b8','#0e1420'],f:'A',b:'stuck'},
+{w:'kata|basis',say:'kuh-TAB-uh-sis',k:'noun',m:'A going down. A march to the coast, or a trip to the underworld.',r:[['kata','Greek, down'],['basis','Greek, a step, a going']],s:'Heroes do it once, to fetch somebody. Everyone else does it for the washing machine.',e:'After the *katabasis* he came back up with one sock.',d:'Go down some stairs with a sense of occasion.',c:['#2b0a3d','#ff9e7a'],f:'F',b:'steps'},
+{w:'lolly|gag',say:'LOL-ee-gag',k:'verb',m:'To hang about doing nothing useful.',r:[['lolly','English dialect, the tongue, perhaps'],['gag','to fool around, perhaps']],s:'American, and at least as old as 1859. Nobody ever hurried to find out why.',e:'We *lollygagged* all the way to the bakery.',d:'Do it for ten full minutes. Set a timer if you must.',c:['#ffc4d6','#5b0f3a'],f:'F',b:'stroll'},
+{w:'mugwump',say:'MUG-wump',k:'noun',m:'Someone who will not take a side. Or, someone who thinks he is important.',r:[['mugquomp','Massachusett, a war leader']],s:'The joke in the 1880s: he sits on the fence with his mug on one side and his wump on the other.',e:'On the question of pizza toppings he remains a *mugwump*.',d:'Get off one fence today.',c:['#5b8e7d','#081c15'],f:'A',b:'yoke'},
+{w:'naus|ea',say:'NAW-zee-uh',k:'noun',m:'The feeling that lunch may be coming back.',r:[['naus','Greek, ship'],['-ia','a condition']],s:'It was seasickness first. The ship is still in there.',e:'The ferry menu offered shrimp and *nausea*.',d:'Look at the horizon for one minute, for practice.',c:['#b8d8ba','#17351a'],f:'F',b:'float'},
+{w:'n|ick|name',say:'NIK-naym',k:'noun',m:'An extra name, usually given by other people.',r:[['n','it belongs to the word an'],['eke','Middle English, extra'],['name','English']],s:'An eke name became a neke name. The n walked across and never went home.',e:'His *nickname* was Tiny, so you can guess.',d:'Give a tool or an appliance one, and use it.',c:['#ffdb1c','#1a1a40'],f:'A',b:'hop'},
+{w:'night|mare',say:'NYT-mair',k:'noun',m:'A very bad dream.',r:[['night','English'],['mare','Old English, a goblin that sits on sleepers']],s:'No horse involved. The mare sat on your chest while you slept. In Danish it is still called mareridt, the ride of the mare.',e:'The form was a *nightmare*, in triplicate.',d:'Tell someone your silliest one.',c:['#120b1f','#d9a7ff'],f:'F',b:'shiver'},
+{w:'nincompoop',say:'NIN-kum-poop',k:'noun',m:'A silly person.',r:[['?','perhaps from Nicodemus, perhaps from ninny']],s:'In use since the 1600s, and still the softest way to say it.',e:'I locked the keys in the car like a *nincompoop*.',d:'Call yourself one the next time you earn it.',c:['#8f3fd1','#ffffff'],f:'A',b:'wobble'},
+{w:'octo|thorpe',say:'OK-tuh-thorp',k:'noun',m:'This thing: #',r:[['octo-','eight, for its eight loose ends'],['thorpe','nobody can agree']],s:'Named at Bell Labs in the 1960s for a new telephone button. The people who were there tell different stories.',e:'Press *octothorpe* to hear these options again.',d:'Say it out loud where you would say hashtag.',c:['#dcf7f2','#0f3a47'],f:'A',b:'spin'},
+{w:'omni|shambles',say:'OM-nee-sham-bulz',k:'noun',m:'A mess from every possible angle.',r:[['omnis','Latin, all'],['shambles','English, a slaughterhouse, and before that a meat stall']],s:'Written for the TV comedy The Thick of It in 2009. Three years later it was a word of the year.',e:'The group project was an *omnishambles* by Tuesday.',d:'Rate today: tidy, shambles or omnishambles.',c:['#c90a0a','#fff3b0'],f:'A',b:'domino'},
+{w:'omphalo|skepsis',say:'om-fuh-loh-SKEP-sis',k:'noun',m:'Staring at your own navel as a way of thinking.',r:[['omphalos','Greek, navel'],['skepsis','Greek, a looking at']],s:'A grand Greek name for navel-gazing, in case anyone asks what you are doing.',e:'He calls it strategy. It is *omphaloskepsis*.',d:'Try it for one minute. Report any findings.',c:['#f2c6a0','#4b1d0b'],f:'F',b:'orbit'},
+{w:'pan|jandrum',say:'pan-JAN-drum',k:'noun',m:'A grand person with a great deal of self-importance.',r:[['pan','it looks like Greek for all'],['jandrum','pure invention']],s:'From a paragraph of nonsense by Samuel Foote in the 1700s, made up to beat a man who said he could remember anything.',e:'The regional *panjandrum* arrived with his own chair.',d:'Learn one line of nonsense by heart.',c:['#4c1d95','#ffdd57'],f:'F',b:'puff'},
+{w:'para|site',say:'PA-ruh-syt',k:'noun',m:'Something that lives off somebody else.',r:[['para','Greek, beside'],['sitos','Greek, food']],s:'It was the guest who ate at your table and paid in flattery. The worms got the name later.',e:'He is no *parasite*, he brought crisps.',d:'Thank somebody whose food you have eaten.',c:['#5a6b2e','#fefae0'],f:'F',b:'steal'},
+{w:'peren|din|ate',say:'puh-REN-dih-nayt',k:'verb',m:'To put it off until the day after tomorrow.',r:[['perendie','Latin, the day after tomorrow'],['dies','Latin, day, inside perendie'],['-ate','makes it a verb']],s:'For when procrastinating, which only gets you to tomorrow, is too much of a rush.',e:'I meant to do the tax today, but I *perendinated*.',d:'Do one thing you have moved twice already.',c:['#b8dcfa','#1b2a49'],f:'F',b:'almost'},
+{w:'peri|patet|ic',say:'peh-rih-puh-TET-ik',k:'adjective',m:'Always walking or travelling about.',r:[['peri','Greek, around'],['patein','Greek, to walk'],['-ic','belonging to']],s:'Aristotle’s school got the name from the walkways it met in. The story that he paced while teaching came later.',e:'He takes his phone calls *peripatetic*, mostly around my desk.',d:'Have one conversation on foot today.',c:['#e7d7c1','#3d2b1f'],f:'F',b:'stroll'},
+{w:'petr|ify',say:'PET-rih-fy',k:'verb',m:'To turn to stone, or to scare someone that much.',r:[['petra','Greek, rock'],['-ify','to make it so']],s:'Wood does it over millions of years. A spider can get it done in one second.',e:'The dentist’s drawing of a molar *petrified* us all.',d:'Stand perfectly still until somebody asks.',c:['#adb5bd','#1b1f23'],f:'F',b:'stuck'},
+{w:'porcu|pine',say:'POR-kyoo-pyn',k:'noun',m:'A rodent covered in quills.',r:[['porcus','Latin, pig'],['spina','Latin, thorn']],s:'A thorny pig. Danish has the same idea with a different animal: hulepindsvin, the cave hedgehog.',e:'He is a *porcupine* until ten o’clock.',d:'Approach something prickly with respect.',c:['#b98254','#1c0f05'],f:'A',b:'shiver'},
+{w:'pre|poster|ous',say:'prih-POSS-ter-us',k:'adjective',m:'Completely absurd.',r:[['prae','Latin, before'],['posterus','Latin, coming after'],['-ous','full of']],s:'Before-after: back to front, with the cart ahead of the horse.',e:'It is *preposterous* to charge that much for toast.',d:'Do one small thing in the wrong order. Pudding first is allowed.',c:['#ff70a6','#33001a'],f:'A',b:'invert'},
+{w:'quid|nunc',say:'KWID-nunk',k:'noun',m:'Someone who always has to know the latest gossip.',r:[['quid','Latin, what'],['nunc','Latin, now']],s:'What now? They have been asking since about 1700, and the phone has not helped.',e:'The *quidnunc* from number nine was at the hedge again.',d:'Go one hour without checking the news.',c:['#fcbf49','#3a0a0a'],f:'F',b:'whisper'},
+{w:'re|calcitr|ant',say:'rih-KAL-sih-trunt',k:'adjective',m:'Stubborn, and refusing to be told.',r:[['re-','Latin, back'],['calx','Latin, heel'],['-ant','doing it']],s:'Kicking back, the way a mule does with its heels.',e:'The *recalcitrant* zip won in the end.',d:'Refuse something small and unreasonable today.',c:['#b5380b','#fff4e6'],f:'A',b:'kick'},
+{w:'sarc|asm',say:'SAR-kaz-um',k:'noun',m:'Saying the opposite of what you mean, with teeth.',r:[['sarx','Greek, flesh'],['-asmos','the act of it']],s:'The Greek verb behind it means to strip off the flesh. It is meant to leave a mark.',e:'“Lovely weather,” he said, dripping with *sarcasm* and rain.',d:'Go a whole day without it. That will be easy for you.',c:['#212529','#ff8fa3'],f:'A',b:'cut'},
+{w:'scuttle|butt',say:'SKUT-ul-but',k:'noun',m:'Gossip.',r:[['scuttle','English, to cut a hole in'],['butt','English, a cask']],s:'The water barrel on a ship, with a hole cut in it for drinking. Sailors met there and talked, like people do at a water cooler.',e:'The *scuttlebutt* says the coffee machine is not coming back.',d:'Trade one harmless rumour over a drink of water.',c:['#1a659e','#ffffff'],f:'A',b:'float'},
+{w:'shilly|shally',say:'SHIL-ee-shal-ee',k:'verb',m:'To go back and forth and decide nothing.',r:[['shill I','English, shall I?'],['shall I','English, shall I?']],s:'Shall I, shall I? Said twice, and still no answer.',e:'We *shillyshallied* until the restaurant closed.',d:'Decide one thing in under five seconds.',c:['#cbb0dd','#2d1441'],f:'F',b:'dither'},
+{w:'spaghett|ific|ation',say:'spuh-get-ih-fih-KAY-shun',k:'noun',m:'What a black hole does to you, feet first.',r:[['spaghetti','Italian, thin strings'],['-ific-','Latin, to make'],['-ation','the act of it']],s:'The pull on your feet is so much stronger than on your head that you go long and thin. This is a proper term in physics.',e:'The jumper came out of the wash after total *spaghettification*.',d:'Explain it to someone with the help of dinner.',c:['#1a0a12','#ffc857'],f:'A',b:'stretch'},
+{w:'tarra|diddle',say:'TA-ruh-did-ul',k:'noun',m:'A small lie, or a lot of nonsense.',r:[['tarra','just noise, by the look of it'],['diddle','English, to cheat, perhaps']],s:'It sounds like a drum roll, which gives the liar time to think.',e:'The dog ate it, he said, and other *tarradiddles*.',d:'Tell one about your weekend and see who notices.',c:['#06d6a0','#00261c'],f:'A',b:'dither'},
+{w:'trag|edy',say:'TRAJ-uh-dee',k:'noun',m:'A story that ends badly for the main character.',r:[['tragos','Greek, goat'],['oide','Greek, song']],s:'Goat song. It may have been the costumes, or the prize. Nobody is sure what the goat was for.',e:'It was a *tragedy* in one act, and the act was parallel parking.',d:'Give a small disappointment the full theatre treatment.',c:['#590d0d','#f7d6bf'],f:'F',b:'candle'},
+{w:'xylo|phone',say:'ZY-luh-fohn',k:'noun',m:'A row of wooden bars that you hit in tune.',r:[['xylon','Greek, wood'],['phone','Greek, sound']],s:'Wood sound. It has carried the letter X in alphabet books almost alone.',e:'She ran down the stairs like a stick on a *xylophone*.',d:'Find three things on your desk with three different notes.',c:['#ff9f1c','#241300'],f:'A',b:'chime'},
+{w:'y|clept',say:'ih-KLEPT',k:'adjective',m:'Named, called. Very old, or pretending to be.',r:[['y-','Middle English, marks something done'],['clepen','Middle English, to call']],s:'German still puts ge- on the front of such words. English wore it down to a y and then dropped it.',e:'A small brown dog, *yclept* Thunder.',d:'Introduce yourself with it once.',c:['#7a5034','#fff1e0'],f:'F',b:'dusk'}
+].map(x=>({...x,p:x.w.split('|'),w:x.w.replace(/\|/g,'')}));
+const by=Object.fromEntries(W.map(x=>[x.w,x]));
+const FAM=[
+{k:'strophe',m:'Greek, a turning',w:{boustrophedon:1,eucatastrophe:2,anastrophe:1}},
+{k:'bous',m:'Greek, ox',w:{boustrophedon:0,hecatomb:1}},
+{k:'nox',m:'Latin, night',w:{noctilucent:0,noctambulist:0,equinox:1}},
+{k:'ambulare',m:'Latin, to walk',w:{noctambulist:1,funambulist:1}},
+{k:'lux',m:'Latin, light',w:{noctilucent:1,pellucid:1,lucubration:0}},
+{k:'kalos',m:'Greek, beautiful',w:{callipygian:0,kalopsia:0}},
+{k:'mania',m:'Greek, madness',w:{clinomania:1,dromomania:1}},
+{k:'pes',m:'Latin, foot',w:{sesquipedalian:1,pedigree:0,expedite:1,impede:1}},
+{k:'lethe',m:'Greek, forgetfulness',w:{lethologica:0,lethargy:0}},
+{k:'zygon',m:'Greek, a yoke',w:{syzygy:1,zeugma:0}},
+{k:'ante',m:'Latin, before',w:{antediluvian:0,antepenultimate:0}},
+{k:'temnein',m:'Greek, to cut',w:{tmesis:0,atom:1}},
+{k:'echoes',m:'words made from the noise they name',w:{susurrus:0,murmuration:0,borborygmus:0,flibbertigibbet:0,gobbledygook:0,tintinnabulation:0}},
+{k:'a-',m:'Greek, not, without',w:{atom:0,agelast:0,akrasia:0}},
+{k:'apo',m:'Greek, away, off',w:{apophenia:0,apotropaic:0}},
+{k:'ana',m:'Greek, back, up, against',w:{anastrophe:0,anachronism:0}},
+{k:'per',m:'Latin, through',w:{pellucid:0,perspicacious:0}},
+{k:'paene',m:'Latin, almost',w:{antepenultimate:1,peninsula:0}},
+{k:'oura',m:'Greek, tail',w:{cynosure:1,squirrel:1}},
+{k:'hemera',m:'Greek, day',w:{ephemeral:1,nychthemeron:1}},
+{k:'kakos',m:'Greek, bad',w:{cacophony:0,kakistocracy:0}},
+{k:'luna',m:'Latin, moon',w:{plenilune:2,lunatic:0}},
+{k:'logos',m:'Greek, word',w:{lethologica:1,logorrhea:0}},
+{k:'dromos',m:'Greek, a running',w:{dromomania:0,palindrome:1}},
+{k:'sinister',m:'Latin, left',w:{ambisinister:1,sinister:0}},
+{k:'petra',m:'Greek, rock',w:{petrichor:0,petrify:0}},
+{k:'aster',m:'Greek, star',w:{disaster:1,asterisk:0,astronaut:0}},
+{k:'naus',m:'Greek, ship',w:{astronaut:1,nausea:0}},
+{k:'kata',m:'Greek, down',w:{eucatastrophe:1,katabasis:0}},
+{k:'peri',m:'Greek, around',w:{perihelion:0,peripatetic:0}},
+{k:'phone',m:'Greek, sound',w:{cacophony:1,xylophone:1}},
+{k:'ex',m:'Latin, out',w:{ebullient:0,exuberant:0,expedite:0}},
+{k:'facere',m:'Latin, to make',w:{nidificate:1,petrify:1,spaghettification:1}},
+{k:'eye',m:'eage in Old English, auga in Old Norse',w:{daisy:1,window:1}},
+{k:'umbra',m:'Latin, shadow',w:{umbrella:0,bumbershoot:0}}
+];
+const famsOf=w=>FAM.filter(f=>w in f.w),kinOf=(f,w,have)=>Object.keys(f.w).filter(o=>o!==w&&have(o));
+const PLACE=[56,10],rad=Math.PI/180;
+const sun=t=>{const d=(t-946728e6)/864e5,g=(357.529+.98560028*d)*rad,L=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,e=23.439*rad,
+  ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),ha=((18.697374558+24.06570982441908*d)*15+PLACE[1])*rad-ra;
+  return Math.asin(Math.sin(PLACE[0]*rad)*Math.sin(dec)+Math.cos(PLACE[0]*rad)*Math.cos(dec)*Math.cos(ha))/rad};
+const moonAge=t=>(((t-947182440000)/864e5)%29.530588853+29.530588853)%29.530588853;
+const SEAL={
+petrichor:{t:'Opens when it rains.',ask:'Is it raining where you are?',yes:'Yes, it is raining',open:()=>true},
+apricity:{t:'Opens on a sunny winter day.',ask:'Can you feel the sun on your face?',yes:'Yes, I can feel it',open:d=>[10,11,0,1,2].includes(d.getMonth())&&sun(+d)>1},
+crepuscular:{t:'Opens at dawn and at dusk.',open:d=>{const a=sun(+d);return a>-8&&a<1}},
+noctilucent:{t:'Opens once it is dark.',open:d=>sun(+d)<-8},
+clinomania:{t:'Opens before nine in the morning.',open:d=>d.getHours()>=4&&d.getHours()<9},
+lucubration:{t:'Opens after ten at night.',open:d=>d.getHours()>=22||d.getHours()<4},
+plenilune:{t:'Opens at the full moon.',open:d=>Math.abs(moonAge(+d)-14.765)<1},
+brumal:{t:'Opens in the week of the shortest day.',open:d=>d.getMonth()===11&&d.getDate()>=18&&d.getDate()<=25},
+triskaidekaphobia:{t:'Opens on a Friday the 13th.',open:d=>d.getDay()===5&&d.getDate()===13}
+};
+const sealed=w=>!!SEAL[w]&&!kept[w],isOpen=w=>SEAL[w].open(new Date());
+const nextOpen=w=>{const q=9e5;let t=Math.ceil(Date.now()/q)*q;for(let i=0;i<9e4;i++,t+=q)if(SEAL[w].open(new Date(t)))return new Date(t)};
+const when=w=>{if(isOpen(w))return SEAL[w].ask?'Ready if you are':'Open now';const d=nextOpen(w);if(!d)return'';
+  const n=new Date(),tm=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}),gap=Math.round((new Date(d).setHours(0,0,0,0)-new Date(n).setHours(0,0,0,0))/864e5);
+  return gap===0?`Today, ${tm}`:gap===1?`Tomorrow, ${tm}`:d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})};
+const S=Math.sin,C=Math.cos,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),rnd=(i,k=0)=>{const v=S(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+const ease=v=>1-(1-cl(v))**3,saw=(t,p)=>((t%p)+p)%p;
+const B={
+rain:(i,n,t)=>{const q=saw(t+rnd(i)*3.4,3.4);return q<.45?{y:-(1-(q/.45)**2)*.9,o:cl(q/.2)}:q<.62?{sy:1-S((q-.45)/.17*3.14)*.25}:q>3.1?{o:1-(q-3.1)/.3}:{}},
+toss:(i,n,t)=>{const q=saw(t,8)-1.6-(n-1-i)*Math.min(.28,3.1/n),k=q/1.1;if(q<0)return{x:q>-.25?-.05:0};if(k<1)return{x:k*3.4,y:-1.5*k+3.8*k*k,r:k*300,o:1-k**4};const z=cl((q-1.9-(i*.06))/.5);return{y:-(1-ease(z)),o:z}},
+whisper:(i,n,t)=>({x:S(t*5+i)*.018,y:S(t*2.1-i*.75)*.06,w:-230*(.5+.5*S(t*2.1-i*.75)),r:S(t*2.1-i*.75)*3}),
+sun:(i,n,t,px)=>{const c=(px*.5+.5)*(n-1)+S(t*.7)*1.2,h=Math.exp(-((i-c)**2)/5);return{w:-420+620*h,y:-.08*h,sy:1+.07*h}},
+ghost:(i,n,t)=>{const q=saw(t-i*.13,5);return q<.7?{o:1-q/.7*.88,x:q*.05}:q<1.5?{o:.12}:q<2?{o:.12+(q-1.5)*1.76,y:-(2-q)*.16}:{}},
+ox:(i,n,t)=>{const q=saw(t-i*.1,6),v=q<.6?1-2*ease(q/.6):q<3?-1:q<3.6?-1+2*ease((q-3)/.6):1;return{sx:Math.abs(v)<.06?.06:v}},
+cut:(i,n,t)=>{const q=saw(t,3.6),g=q<.12?q/.12:q<1.7?1:q<2.1?1-ease((q-1.7)/.4):0,s=i<n/2?-1:1;return{x:s*g*.24,y:s*g*.09,r:s*g*5}},
+dusk:(i,n,t)=>{const h=.5+.5*S(t*.9-i*.42);return{o:.35+.65*h,w:-350*(1-h),y:(1-h)*.05}},
+rumble:(i,n,t)=>{const k=Math.max(0,S(t*1.3-i*.28))**6;return{x:S(t*43+i*9)*.05*k,y:S(t*37+i*5)*.07*k,sy:1+k*.16,d:k*36}},
+puff:(i,n,t)=>{const k=ease(cl(saw(t,5)/2.6-i*.03))*(saw(t,5)>4?cl(5-saw(t,5)):1);return{sy:1+k*.55*(i/n),y:-k*.1*(i/n),w:300*k-150}},
+long:(i,n,t)=>({d:-28+62*Math.max(0,S(t*1.1-i*.36)),w:-120+200*Math.max(0,S(t*1.1-i*.36))}),
+align:(i,n,t)=>{const q=saw(t,6),k=q<2.2?1-ease(q/2.2):q<4?0:ease((q-4)/2);return{y:S(i*2.4+t*.8)*.5*k,sx:1-.15*k,sy:1-.15*k}},
+stuck:(i,n,t)=>{const m=Math.floor(t/1.1),a=Math.floor(rnd(m,3)*n),q=saw(t,1.1);return i!==a?{}:{x:S(q*30)*.03*(q<.6?1:0),y:q<.6?0:-S((q-.6)/.5*3.14)*.22*(m%2?1:-1),r:q<.6?0:S((q-.6)/.5*3.14)*9}},
+swap:(i,n,t)=>{const q=saw(t,4.2);return i?{x:q>2&&q<3?S(t*40)*.008:0}:{ch:q>2&&q<3?'s':'m',r:q>1.8&&q<2||q>3&&q<3.35?S(t*36)*10:0,w:q>3?200:0,y:q>3&&q<3.3?-.1:0}},
+almost:(i,n,t)=>{const q=saw(t-i*.12,4),k=q<1.6?ease(q/1.6):q<2?1-(q-1.6)/.4:0;return{y:-.17*k,r:-4*k,w:-200*(1-k*.6)}},
+wobble:(i,n,t)=>{const k=S(t*3.4-i*.55);return{sx:1+k*.09,sy:1-k*.09,d:k*26,r:S(t*1.7)*2}},
+puppet:(i,n,t)=>{const m=Math.floor(t*2.6+rnd(i)*5),q=saw(t*2.6+rnd(i)*5,1),a=rnd(i,m)-.5,b=rnd(i,m+1)-.5,v=a+(b-a)*ease(q*2.4);return{y:v*.3,r:v*30}},
+leap:(i,n,t)=>{const q=saw(t-i*.05,5);return q<2.4?{y:ease(q/2.4)*.34,r:ease(q/2.4)*(rnd(i)-.5)*26,w:-300*q/2.4}:q<3.2?{y:.34-S((q-2.4)/.8*1.57)*.34-S((q-2.4)/.8*3.14)*.62,w:200}:{}},
+forget:(i,n,t)=>{const m=Math.floor(t/2.4),q=saw(t,2.4),a=Math.floor(rnd(m,1)*n),b=Math.floor(rnd(m,2)*n);return i===a||i===b?{o:q<.5?1-q*2:q<1.7?0:cl((q-1.7)*2),y:q<.5?-q*.2:0}:{}},
+flock:(i,n,t,px,py)=>{const a=t*1.1-i*.42;return{x:S(a)*.2+px*.12*S(i),y:S(a*2)*.17+py*.08,r:C(a*2)*13,w:-200+200*S(a)}},
+glow:(i,n,t)=>{const h=Math.max(0,S(t*1.2-i*.5+rnd(i)*2));return{o:.42+.58*h,w:-420+560*h}},
+float:(i,n,t)=>({y:S(t*1.5-i*.5)*.13,r:C(t*1.5-i*.5)*7}),
+lie:(i,n,t)=>{const q=saw(t-i*.09,6),k=q<1?0:q<1.8?ease((q-1)/.8):q<4.6?1:1-ease((q-4.6)/.5);return{r:72*k,y:.14*k,w:-260*k}},
+boil:(i,n,t)=>{const p=.75+rnd(i)*.7,k=S(saw(t+rnd(i,4),p)/p*3.14);return{y:-.2*k*rnd(i,2)-.03,sx:1+.07*k,sy:1+.07*k,d:14*k}},
+invert:(i,n,t)=>{const q=saw(t,6),k=q<1.4?ease(q/1.4):q<3.4?1:1-ease((q-3.4)/1.4),a=S(k*3.14);return{x:(n-1-2*i)*.52*k,y:(i<n/2?-1:1)*.42*a,r:a*14}},
+stroll:(i,n,t)=>({x:S(t*.7)*.22,y:-Math.abs(S(t*3-i*.9))*.08,r:S(t*3-i*.9)*5,o:.72+.28*S(t*.7-i*.2)**2}),
+rope:(i,n,t)=>{const c=saw(t*2.2,n+3)-1.5,h=Math.exp(-((i-c)**2));return{y:S(3.14*i/(n-1))*.2-h*.24,r:S(t*2.4)*3+C(3.14*i/(n-1))*9,w:200*h-60}},
+clear:(i,n,t)=>{const h=.5+.5*S(t*1.4-i*.5);return{o:.22+.78*h,w:-430*(1-h)}},
+rosy:(i,n,t,px)=>{const c=(px*.5+.5)*(n-1)+S(t*.9)*2,h=Math.exp(-((i-c)**2)/3);return{sx:1+.22*h,sy:1+.22*h,y:-.05*h,w:260*h-120}},
+run:(i,n,t)=>{const q=saw(t-(n-1-i)*.06,4);return q<.8?{x:11*(q/.8)**3,r:-9*q}:q<1.7?{x:-11*(1-ease((q-.8)/.9)),r:-6*(1.7-q)}:{}},
+branch:(i,n,t)=>{const q=saw(t,5.5),k=q<1.5?ease(q/1.5):q<3.6?1:1-ease((q-3.6)/.9),v=Math.floor(Math.log2(i+1));return{y:(v*.24-.3)*k,r:(i%2?-1:1)*v*5*k,w:(120-v*130)*k}},
+sink:(i,n,t)=>{const q=saw(t,8),k=q<5?ease(q/5-i*.03):1-ease((q-5)/2.4);return{y:.2*k*(.6+rnd(i)*.6),r:(rnd(i,2)-.4)*22*k,sy:1-.14*k,w:-260*k}},
+yoke:(i,n,t)=>{const v=S(t*1.8);return{y:v*(i-(n-1)/2)*.12,r:v*10,w:v*(i-(n-1)/2)*60}},
+third:(i,n,t)=>i===n-3?{y:-Math.abs(S(t*3))*.34,w:200}:{w:-160},
+orbit:(i,n,t)=>{const a=t*1.7+i*6.283/n;return{x:C(a)*.26,y:S(a)*.26,sx:1+S(a)*.14,sy:1+S(a)*.14}},
+domino:(i,n,t)=>{const q=saw(t,5.5),k=cl((q-.3-i*.14)/.26)**2*(1-ease((q-3.7)/.6));return{r:78*k,y:.13*k,o:1-.45*k}},
+moon:(i,n,t)=>{const h=.5+.5*S(t*1.1-i*.55);return{w:-520+780*h,sx:.8+.24*h}},
+candle:(i,n,t)=>{const f=rnd(i,Math.floor(t*9)),h=.5+.5*S(t*1.3-i*.3);return{o:.45+.35*h+.2*f,y:-.02*f,w:-200+260*h+60*f}},
+shiver:(i,n,t)=>{const k=cl(S(t*1.6)*2.2);return{x:S(t*46+i*8)*.022*k,r:S(t*39+i*3)*3.4*k,w:-120*k}},
+shun:(i,n,t)=>{const k=cl(ease(saw(t,6)/1.2)*(saw(t,6)>4.4?1-ease((saw(t,6)-4.4)/.8):1)),d=i-12;return d?{x:Math.sign(d)*.34*k/Math.sqrt(Math.abs(d)),r:Math.sign(d)*16*k/Math.abs(d)}:{w:200*k,y:S(t*2.4)*.05*k}},
+spin:(i,n,t)=>{const q=saw(t-i*.12,4.4),k=ease(q/1.5);return q<1.5?{r:360*k,sx:1-.2*S(k*3.14),sy:1-.2*S(k*3.14),w:240*S(k*3.14)}:{}},
+drift:(i,n,t)=>({x:S(t*.6+i*1.9)*.13,y:S(t*.5+i*2.7)*.24,r:S(t*.35+i*1.3)*34,w:-180}),
+steal:(i,n,t)=>{const m=Math.floor(t/3.6),q=saw(t,3.6),a=Math.floor(rnd(m,7)*n);return i!==a?{}:q<.5?{y:-.14*ease(q/.5),r:8*S(q*30)}:q<1.2?{y:-.14-((q-.5)/.7)**2*1.5,r:-30*(q-.5),o:1-cl((q-.8)/.4)}:q<2.6?{o:0}:{x:-.12*(1-ease((q-2.6)/.7)),o:cl((q-2.6)/.4)}},
+bloom:(i,n,t)=>{const h=.5-.5*C(t*1.15-Math.abs(i-(n-1)/2)*.35);return{sy:.62+.42*h,y:.1*(1-h),w:-420+700*h,r:(i-(n-1)/2)*(1-h)*5}},
+steps:(i,n,t)=>{const q=saw(t,6.4),d=(k,z)=>k*ease(cl((q-z-i*.12)/.35)),up=ease(cl((q-4.4-(n-1-i)*.08)/.5));return{y:(d(.09,.2)+d(.09,.9)+d(.09,1.6)-.12)*(1-up),w:-90*(d(1,.2)+d(1,.9)+d(1,1.6))*(1-up)}},
+hop:(i,n,t)=>{const q=saw(t,4.8);return i?{x:.05*ease(cl(q/.4))*(q<3.8?1:1-ease((q-3.8)/.6))}:q<1.8?{x:-.42,r:-5}:q<2.6?{x:-.42*(1-(q-1.8)/.8),y:-S((q-1.8)/.8*3.14)*.42,r:-5+365*(q-1.8)/.8}:{r:q<3?S(q*40)*3:0}},
+dither:(i,n,t)=>{const v=S(t*1.5),k=Math.sign(v)*Math.abs(v)**.4;return{x:k*.13+S(t*31+i)*.006,r:k*9,w:k*(i/(n-1)-.5)*420}},
+kick:(i,n,t)=>{const q=saw(t,3.4),z=q-1.1-(n-1-i)*.05,k=z>0?Math.exp(-z*4)*C(z*15):0,c=q<1.1?ease(q/1.1):0,tail=i>=n-3?1:.18;return{x:(.32*k-.07*c)*tail,r:(-34*k+9*c)*tail,y:-.12*k*tail}},
+chime:(i,n,t)=>{const p=Math.floor(t*3.2),q=saw(t*3.2,1),seq=[0,2,4,2,5,7,4,1,3,6,8,5],a=seq[p%12]%n,h=i===a?Math.exp(-q*4):i===seq[(p+11)%12]%n?Math.exp(-(q+1)*4)*2:0;return{y:-.26*h,sy:1+.12*h,w:320*h-80}},
+stretch:(i,n,t)=>{const q=saw(t,6),k=q<3.4?ease(cl((q-.3)/3)*1.1)*(i/(n-1)):(1-ease((q-3.4)/.5))*(i/(n-1));return{sy:1+.95*k,sx:1-.3*k,d:-44*k,y:.16*k,w:-160*k}}
+};
+const START={toss:1.45,lie:.9,swap:1.6,align:4},PLAY={steps:6.4,drift:9,stretch:6,toss:6.5,lie:5,run:4,swap:4,leap:5,sink:7.4};
+let kept={},store=null,queue=[],ready=false;
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('heft.'+k));localStorage.setItem('heft.'+k,JSON.stringify(v))}catch{return null}};
+const save=w=>{
+  if(store)store(w);
+  else if(!ready)queue.push(w);
+  else if(LS('kept',kept)===null)tell('That did not save. This browser is blocking storage or is full.');
+  if(!store&&kept[w])navigator.storage?.persist?.().catch(()=>{});
+};
+addEventListener('storage',e=>{if(e.key==='heft.kept'&&!store&&ready){kept=LS('kept')||{};refresh()}});
+function backup(){
+  const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({app:'heft',version:1,saved:new Date().toISOString(),words:kept},null,1)],{type:'application/json'})),download:`heft-words-${new Date().toLocaleDateString('sv')}.json`});
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function clean(v){
+  if(!v||typeof v.w!=='string')return null;
+  const w=v.w.trim().toLowerCase().slice(0,28),str=x=>typeof x==='string'?x.slice(0,240):'',num=x=>Number.isFinite(x)&&x>0&&x<864e13?x:Date.now();
+  if(!w||/[\/.#]|^__/.test(w))return null;
+  const o={w,at:num(v.at),log:(Array.isArray(v.log)?v.log:[]).filter(l=>l&&(l.t==='used'||l.t==='heard')).map(l=>({t:l.t,note:str(l.note),at:num(l.at)}))};
+  if(!by[w]){if(!v.own)return null;o.own={m:str(v.own.m),r:str(v.own.r)}}
+  return o;
+}
+async function restore(file){
+  let list;try{const d=JSON.parse(await file.text());if(d.app!=='heft'||!d.words)throw 0;list=Object.values(d.words).map(clean).filter(Boolean)}catch{return tell('That is not a Heft backup file.')}
+  let fresh=0,more=0;
+  for(const v of list){const k=kept[v.w];
+    if(!k){kept[v.w]=v;fresh++}
+    else{const has=new Set(k.log.map(l=>l.t+l.at+l.note)),add=v.log.filter(l=>!has.has(l.t+l.at+l.note));if(!add.length)continue;k.log=[...k.log,...add].sort((a,b)=>a.at-b.at);k.at=Math.min(k.at,v.at);more++}
+    save(v.w)}
+  demo=false;wall('grow');
+  tell(fresh||more?`Restored. ${fresh} new word${fresh===1?'':'s'}${more?`, ${more} with more notes`:''}.`:'Nothing new in that file. You already have it all.');
+}
+async function boot(){
+  const local=()=>{const mine=kept;kept={...(LS('kept')||{}),...mine};ready=true;if(queue.length)LS('kept',kept);queue=[];refresh()};
+  local();
+}
+const pts=k=>k?k.log.reduce((a,l)=>a+(l.t==='used'?2:1),0):0;
+const wt=k=>Math.min(900,100+pts(k)*100);
+const info=w=>by[w]||(kept[w]?.own&&own(kept[w]));
+const OWN=[149,39];
+const own=k=>{const keys=Object.keys(B).filter(b=>b!=='swap').slice(0,OWN[1]),h=[...k.w].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),c=W[h%OWN[0]].c;
+  return{w:k.w,p:[k.w],k:'your own find',m:k.own.m,r:[[k.w,k.own.r||'origin not looked up yet']],s:'',e:'',d:'Use it before you forget where you found it.',c,f:h%2?'F':'A',b:keys[h%keys.length]}};
+const $=id=>document.getElementById(id),main=$('main'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p)k==='class'?e.className=p[k]:k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...c.filter(x=>x!=null));return e};
+const font=(f,w,d=100)=>f==='A'?`"wght" ${w|0},"wdth" ${d|0}`:`"wght" ${w|0},"opsz" 144,"SOFT" 60,"WONK" 1`;
+const fam=f=>f==='A'?'Anybody,Impact,sans-serif':'Fraunces,Georgia,serif';
+const day=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+let cur=null,view='',ptr=[0,0],actors=[],quiet=LS('quiet')===true;
+const calm=()=>still.matches||quiet;
+const motion=onturn=>{if(still.matches)return null;const b=el('button',{class:'quiet',onclick(){quiet=!quiet;LS('quiet',quiet);lab();onturn?.()}}),lab=()=>b.textContent=quiet?'Let them move':'Hold still';lab();return b};
+function letters(h,x){
+  const L=[];let i=0;
+  x.p.forEach(p=>{const s=el('span',{class:'part','aria-hidden':'true'});for(const c of p){const l=el('span',{class:'l'},c);l.style.setProperty('--i',i++);s.append(l);L.push(l)}h.append(s)});
+  return L;
+}
+function swapIn(sec,how){
+  while(main.children.length>1)main.firstChild.remove();
+  const old=[...main.children];main.append(sec);scrollTo(0,0);const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=getComputedStyle(sec).backgroundColor;
+  if(!old.length||still.matches){old.forEach(o=>o.remove());return}
+  const from=how==='grow'?'circle(0% at 50% 40%)':how==='down'?'inset(0 0 100% 0)':'inset(100% 0 0 0)',to=how==='grow'?'circle(120% at 50% 40%)':'inset(0)';
+  sec.style.zIndex=2;old.forEach(o=>{o.inert=true;o.style.zIndex=1});
+  sec.animate([{clipPath:from},{clipPath:to}],{duration:720,easing:'cubic-bezier(.75,0,.15,1)'});setTimeout(()=>{old.forEach(o=>o.remove());sec.style.zIndex=''},740);
+}
+const header=(...right)=>el('header',{},el('button',{class:'brand',onclick:()=>next(),title:'Meet another word'},'Heft'),el('div',{class:'right'},...right));
+const count=()=>{const n=Object.keys(kept).length;const o=Object.keys(SEAL).filter(w=>sealed(w)&&!SEAL[w].ask&&isOpen(w)).length;return(n?`Your words, ${n}`:'Your words')+(o?`, ${o} seal${o>1?'s':''} open`:'')};
+function show(w,how='up',broke=false){
+  const x=info(w);if(!x)return next();
+  if(sealed(w)&&!broke)return seal(w,how);
+  const met=!!kept[w];
+  const h=el('h1',{tabIndex:0,role:'button','aria-label':x.w+', pull it apart'}),L=letters(h,x);h.style.fontFamily=fam(x.f);
+  const stage=el('div',{class:'stage'},h),n=x.r.length;
+  const cols=el('div',{class:'cols'},...x.r.map(([a,b],i)=>{const d=el('div',{},el('b',{},a),el('span',{},b),el('div',{class:'kin'}));d.style.setProperty('--i',i);return d}));
+  cols.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+  const pull=el('button',{class:'line'},'Pull it apart');pull.setAttribute('aria-expanded','false');
+  const roots=el('div',{class:'roots'},el('div',{},cols,x.s?el('p',{class:'story'},x.s):null));
+  const say=el('div',{class:'say'},el('span',{},x.say?`${x.say}, ${x.k}`:x.k),pull,'speechSynthesis'in window?el('button',{class:'quiet',onclick(){try{const u=new SpeechSynthesisUtterance(x.w);u.lang='en-GB';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}s.said=performance.now()}},'Say it'):null,motion(()=>{s.until=quiet?0:performance.now()+play(s)}));
+  const text=el('div',{class:'text'}),act=el('div',{class:'act'});
+  const hb=el('button',{class:'quiet',onclick:()=>wall()},count());
+  const sec=el('section',{},header(hb),stage,roots,say,text,act);
+  sec.style.setProperty('--bg',x.c[0]);sec.style.setProperty('--ink',x.c[1]);
+  const s={cols,amp:0,bt:START[x.b]||0,hover:false,w,x,h,L,stage,sec,text,act,hb,t0:performance.now()+(main.children.length?260:80),g:0,gv:0,gt:0,open:false,drag:0,said:-1e9,thud:-1e9,wt:met?wt(kept[w]):x.f==='A'?700:620,met};
+  s.base=s.wt;s.until=s.t0+1300+play(s);
+  h.onpointerenter=e=>{if(e.pointerType==='mouse')s.hover=true};h.onpointerleave=()=>s.hover=false;
+  const setOpen=o=>{s.open=o;s.gt=o?1:0;sec.classList.toggle('open',o);pull.textContent=o?'Put it back':'Pull it apart';pull.setAttribute('aria-expanded',o);roots.inert=!o;if(!o)s.until=performance.now()+play(s)};s.setOpen=setOpen;
+  roots.inert=true;pull.onclick=()=>setOpen(!s.open);
+  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!s.open)}};
+  let x0=null;
+  stage.onpointerdown=e=>{x0=e.clientX;s.moved=0;stage.setPointerCapture(e.pointerId)};
+  stage.onpointermove=e=>{if(x0===null)return;const d=Math.abs(e.clientX-x0);s.moved=Math.max(s.moved,d);s.gt=cl((s.open?1:0)+(s.open?-1:1)*d/170,0,1.12)};
+  stage.onpointerup=()=>{if(x0===null)return;x0=null;setOpen(s.moved<8?!s.open:s.moved>75?!s.open:s.open)};
+  stage.onpointercancel=()=>{x0=null;setOpen(s.open)};
+  actors=[];swapIn(sec,how);cur=s;view='word';document.title='Heft';
+  fit(s);fill(s);setHash(w);
+}
+const play=s=>1000*(PLAY[s.x.b]||6);
+function fit(s){
+  const {h,x,stage}=s,r=stage.getBoundingClientRect(),W0=r.width,H=Math.max(180,Math.min(stage.clientHeight,innerHeight*.5));
+  const stack=W0<700&&x.p.length>1;h.classList.toggle('stack',stack);
+  h.style.fontSize='100px';s.L.forEach(l=>{l.style.transform='';l.style.fontVariationSettings=font(x.f,x.f==='A'?700:650)});
+  const ps=[...h.children],ww=ps.map(p=>[...p.children].reduce((a,l)=>a+l.offsetWidth,0)),full=stack?Math.max(...ww):ww.reduce((a,b)=>a+b,0);
+  s.fs=Math.min(W0*.9/full*100,H/(stack?x.p.length:1)*(stack?.98:.8),340);h.style.fontSize=s.fs+'px';
+  const hr=h.getBoundingClientRect(),n=ps.length;h.style.setProperty('--up',stack?(n-1)*s.fs*.98+'px':'0px');
+  s.parts=ps.map((p,i)=>{const pw=ww[i]*s.fs/100;let left=stack?hr.left+(hr.width-pw)/2:hr.left+ww.slice(0,i).reduce((a,b)=>a+b,0)*s.fs/100;
+    if(!stack)left+=(hr.width-full*s.fs/100)/2;
+    const cx=r.left+W0*(i+.5)/n;return{p,dx:n>1?cx-(left+pw/2):0,dy:stack?(n-1-i)*s.fs*.98:0,k:n>1?Math.min(1,W0/n*.86/pw):1}});
+}
+function fill(s){
+  const {w,x,text,act}=s,k=kept[w];s.hb.textContent=count();
+  const fams=famsOf(w);
+  [...s.cols.children].forEach((d,i)=>{const f=fams.find(f=>f.w[w]===i),box=d.querySelector('.kin');box.replaceChildren();if(!f)return;
+    const have=kinOf(f,w,o=>kept[o]),miss=Object.keys(f.w).length-1-have.length;
+    have.forEach(o=>box.append(el('button',{class:'quiet',onclick:()=>show(o,'grow')},'also in '+o)));
+    if(miss)box.append(el('span',{},have.length?`and ${miss} more out there`:miss>1?`${miss} more words share it`:'one more word shares it'))});
+  const met=fams.map(f=>[f,kinOf(f,w,o=>kept[o])]).filter(a=>a[1].length);
+  const mine=k&&[...k.log].reverse().find(l=>l.t==='used'&&l.note);
+  const ex=el('p');
+  if(mine)ex.append(el('small',{},`You, ${day(mine.at)}`),mine.note);
+  else if(x.e){const [a,b,c]=x.e.split('*');ex.append(el('small',{},'In a sentence'),a,el('em',{},b),c)}
+  else ex.append(el('small',{},'In a sentence'),'Yours goes here once you have used it.');
+  text.replaceChildren(el('p',{class:'def'},x.m),ex,el('p',{},el('small',{},'Your dare'),x.d));
+  if(!k){
+    act.replaceChildren(el('button',{class:'solid',onclick(){kept[w]={w,at:Date.now(),log:[]};save(w);s.base=100;s.thud=performance.now();fill(s);if(met.length)s.setOpen(true)}},'Keep it'),
+      el('button',{class:'line',onclick:()=>letGo(s)},'Let it go'));
+    return;
+  }
+  const draft='draft.'+w,note=el('input',{id:'note',maxLength:240,autocomplete:'off',placeholder:'What you said, or where you heard it',value:LS(draft)||'',oninput(){LS(draft,note.value)}});
+  const log=t=>{const now=Date.now();k.log.push({t,note:note.value.trim(),at:now});LS(draft,'');save(w);s.base=wt(k);s.thud=performance.now();fill(s);scrollTo({top:0,behavior:still.matches?'auto':'smooth'})};
+  const v=wt(k),sc=el('div',{class:'scale'},el('span',{},v===900?'As heavy as it gets':k.log.length?`Weight ${v}`:'Kept. Weighs almost nothing yet'),el('i'));
+  sc.style.setProperty('--w',(v-100)/8+'%');sc.style.setProperty('--h',(v-100)/800);
+  let sure=false;const back=el('button',{class:'quiet',onclick(){if(!sure){sure=true;back.textContent=k.log.length?'Sure? Its notes go too':'Sure?';return}delete kept[w];save(w);letGo(s)}},'Give it back');
+  act.replaceChildren(...met.map(([f,o])=>el('p',{class:'note',role:'status'},`Family: ${f.k}, ${f.m}. You have ${w} and ${o.join(' and ')}.`)),sc,
+    el('form',{onsubmit(e){e.preventDefault();log('used')}},el('label',{htmlFor:'note'},'Caught it?',note),el('button',{class:'solid'},'I used it'),el('button',{class:'line',type:'button',onclick:()=>log('heard')},'I heard or read it')),
+    k.log.length?el('ul',{class:'diary'},...[...k.log].reverse().map(l=>el('li',{},`${day(l.at)}, ${l.t==='used'?'used':'heard or read'}${l.note?': '+l.note:''}`))):null,
+    el('button',{class:'line',onclick:()=>next()},'Another word'),
+    k.log.length?el('button',{class:'quiet',onclick(){k.log.pop();save(w);s.base=wt(k);fill(s)}},'Undo last catch'):null,back);
+  [...act.childNodes].forEach(n=>{if(n.nodeType===3)n.remove()});
+}
+function letGo(s){if(calm())return next();s.gone=performance.now();setTimeout(()=>next(),420)}
+let lastBack=true;const offered=new Set();
+function next(){
+  const now=cur&&view==='word'?cur.w:'',mine=Object.keys(kept).filter(w=>w!==now&&wt(kept[w])<900);
+  if(!lastBack&&mine.length>2&&Math.random()<.25){lastBack=true;return show(mine[Math.random()*mine.length|0])}
+  lastBack=false;
+  const ripe=Object.keys(SEAL).filter(w=>sealed(w)&&w!==now&&w!=='petrichor'&&!offered.has(w)&&isOpen(w));
+  if(cur&&ripe.length&&Math.random()<.3){const w=ripe[Math.random()*ripe.length|0];offered.add(w);return show(w)}
+  let seen=LS('seen')||[],pool=W.filter(x=>!kept[x.w]&&!SEAL[x.w]&&x.w!==now&&!seen.includes(x.w));
+  if(!pool.length){seen=[];pool=W.filter(x=>!kept[x.w]&&!SEAL[x.w]&&x.w!==now)}
+  if(!pool.length)pool=W.filter(x=>x.w!==now&&!sealed(x.w));
+  const x=pool[Math.random()*pool.length|0];LS('seen',[...seen,x.w]);show(x.w);
+}
+const dots=w=>'.'.repeat(w.length);
+function seal(w,how){
+  const x=by[w],q=SEAL[w],ok=isOpen(w),h=el('h1',{'aria-label':`A sealed word of ${w.length} letters`},dots(w));
+  const sec=el('section',{class:'seal'},header(el('button',{class:'quiet',onclick:()=>wall()},count())),el('div',{class:'stage'},h),
+    el('p',{class:'big'},q.t),el('p',{class:'note'},ok?(q.ask||'That is now.'):`${w.length} letters. Next chance: ${when(w)}.`),
+    el('div',{class:'act'},ok?el('button',{class:'solid',onclick:()=>show(w,'grow',true)},q.yes||'Break the seal'):null,el('button',{class:'line',onclick:()=>next()},ok?'Not now':'Another word')));
+  sec.style.setProperty('--bg',x.c[0]);sec.style.setProperty('--ink',x.c[1]);
+  actors=[];swapIn(sec,how);cur=null;view='seal';h.style.fontSize=Math.min(sec.clientWidth/w.length*2.4,190)+'px';setHash(w);
+}
+let demo=false;
+const HOME='Your words are saved in this browser, on this device. Clear the browser data and they are gone, so save a backup now and then. Load the same file on another device to take them with you.';
+function wall(how='down'){
+  cur=null;view='wall';actors=[];
+  const real=Object.values(kept).filter(k=>info(k.w)).sort((a,b)=>a.at-b.at);
+  const list=demo?W.map((x,i)=>({w:x.w,wt:100+Math.floor(rnd(i,9)**1.6*9)*100})):real.map(k=>({w:k.w,wt:wt(k)}));
+  const rows=el('div',{class:'rows'}),have=w=>list.some(l=>l.w===w);
+  const addB=el('button',{class:'line',onclick:()=>$('add').showModal()},'Add your own');
+  const sec=el('section',{class:'wall'},header(list.length?motion(()=>rest()):null,el('button',{class:'quiet',onclick:()=>next()},'Meet a word')),el('div',{},list.length?el('p',{class:'note cap',id:'cap'}):null,rows));
+  if(!list.length)rows.append(el('p',{class:'empty'},ready?'No words yet. They start thin.':'Fetching your words'),
+    el('p',{class:'note'},'Keep a word and it lands here in the lightest weight there is. Each time you hear it or use it, it gets bolder.'),
+    el('div',{class:'act'},el('button',{class:'solid',onclick:()=>next()},'Meet a word'),el('button',{class:'line',onclick(){demo=true;wall('grow')}},'Preview a full wall'),addB));
+  else{
+    const t=list.filter(l=>l.wt===100).length;
+    sec.append(el('p',{class:'note'},demo?'A made-up wall, to show where this goes. None of it is saved.':t?`${t} still hairline thin, waiting to be heard or used.`:'Every word here has been out in the world.'),
+      el('div',{class:'act'},demo?el('button',{class:'solid',onclick(){demo=false;wall()}},'Back to your own'):el('button',{class:'solid',onclick(){const l=list[Math.random()*list.length|0];show(l.w,'grow')}},'Pick one for me'),demo?null:addB));
+    [...sec.querySelectorAll('.act')].forEach(a=>[...a.childNodes].forEach(n=>{if(n.nodeType===3)n.remove()}));
+  }
+  if(list.length)sec.append(...families(list,have));
+  if(!demo)sec.append(...seals());
+  if(!demo){const f=el('input',{type:'file',accept:'.json,application/json',hidden:true,onchange(){if(f.files[0])restore(f.files[0]);f.value=''}});
+    const a=el('div',{class:'act'});if(list.length)a.append(el('button',{class:'line',onclick:backup},'Save a backup'));a.append(el('button',{class:'line',onclick:()=>f.click()},'Restore from a file'),f);
+    sec.append(el('h2',{},'Backup'),el('p',{class:'note'},HOME),a)}
+  swapIn(sec,how);setHash('wall');
+  if(list.length){pack(rows,list,have);rest()}
+}
+function families(list,have){
+  const mine=FAM.map(f=>[f,Object.keys(f.w).filter(have)]).filter(a=>a[1].length).sort((a,b)=>b[1].length-a[1].length);if(!mine.length)return[];
+  return[el('h2',{},'Root families'),el('p',{class:'note'},'Words that grew from the same root. The dots are the ones you have not met yet.'),
+    el('div',{class:'grid'},...mine.map(([f,o])=>el('div',{},el('b',{},f.k),el('span',{},f.m),
+      ...o.map(w=>{const x=info(w),b=el('button',{class:'has',onclick(){demo=false;show(w,'grow')}},w);b.style.fontFamily=fam(x.f);b.style.fontVariationSettings=font(x.f,list.find(l=>l.w===w).wt);return b}),
+      ...Object.keys(f.w).filter(w=>!have(w)).map(w=>el('span',{class:'dots',role:'img','aria-label':`${w.length} letters, not met yet`},dots(w))))))];
+}
+function seals(){
+  const left=Object.keys(SEAL).filter(sealed);if(!left.length)return[];
+  const at=Object.fromEntries(left.map(w=>[w,isOpen(w)?(SEAL[w].ask?1:0):+nextOpen(w)]));left.sort((a,b)=>at[a]-at[b]);
+  return[el('h2',{},'Sealed'),el('p',{class:'note'},'These only open at the right moment.'),
+    el('div',{class:'grid'},...left.map(w=>el('button',{onclick:()=>show(w,'grow')},el('span',{class:'dots','aria-hidden':'true'},dots(w)),el('strong',{},SEAL[w].t),el('br'),when(w))))];
+}
+function pack(rows,list,have){
+  const Wd=rows.clientWidth,target=cl(Wd/9,40,112),gap=.3;rows.replaceChildren();
+  const items=list.map(l=>{const x=info(l.w),b=el('button',{'aria-label':l.w,onclick(){demo=false;show(l.w,'grow')}});const L=letters(b,x);
+    b.style.cssText=`font-family:${fam(x.f)};font-size:100px;font-variation-settings:${font(x.f,l.wt)};position:absolute;visibility:hidden;width:max-content;white-space:nowrap`;rows.append(b);const w=b.offsetWidth;b.remove();b.style.position=b.style.visibility=b.style.width=b.style.fontSize='';const a={b,L,x,w:l.w,wt:l.wt,amp:0,bt:0,on:false};actors.push(a);
+    b.onpointerenter=e=>{if(e.pointerType==='mouse')wake([a],rows,have)};b.onpointerleave=e=>{if(e.pointerType==='mouse')rest()};b.onfocus=()=>{if(b.matches(':focus-visible'))wake([a],rows,have)};b.onblur=()=>rest();
+    return{b,w}});
+  let row=[],sum=0;const flush=last=>{if(!row.length)return;const full=(sum+(row.length-1)*gap*100)/100,fs=Math.min(Wd/full*.985,last?target*1.15:target*2.2);
+    const r=el('div',{class:'row'+(last&&fs<Wd/full*.98?' last':'')},...row.map(o=>o.b));r.style.fontSize=fs+'px';row.forEach(o=>{o.b.style.fontSize=fs+'px';o.b.style.width=o.w*fs/100+'px'});rows.append(r);row=[];sum=0};
+  items.forEach(o=>{if(row.length&&(sum+o.w+row.length*gap*100)/100*target>Wd*1.12)flush();row.push(o);sum+=o.w});flush(true);
+  if(!still.matches)rows.querySelectorAll('button').forEach((b,i)=>b.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:600,delay:250+i*35,easing:'cubic-bezier(.2,1.4,.4,1)',fill:'backwards'}));
+}
+const touch=matchMedia('(hover:none)');
+function wake(as,rows,have){
+  rest();rows.classList.add('on');
+  as.forEach(a=>{a.on=true;if(a.amp<.05)a.bt=START[a.x.b]||0;a.b.classList.add('hot')});
+  if(as.length>1){$('cap').textContent=as.map(a=>`${a.w}: ${a.x.m}`).join(' ');return}
+  const a=as[0],bits=[];let svg=null;const R=rows.getBoundingClientRect(),mid=b=>{const q=b.getBoundingClientRect();return[q.left-R.left+q.width/2,q.top-R.top+q.height*.6]};
+  famsOf(a.w).forEach(f=>{const kin=kinOf(f,a.w,have);if(!kin.length)return;bits.push(`Shares ${f.k}, ${f.m}, with ${kin.join(' and ')}.`);
+    kin.forEach(k=>{const o=actors.find(c=>c.w===k);if(!o||touch.matches)return;o.b.classList.add('kin');
+      if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');rows.prepend(svg)}
+      const [x1,y1]=mid(a.b),[x2,y2]=mid(o.b),pth=document.createElementNS('http://www.w3.org/2000/svg','path');
+      pth.setAttribute('d',`M${x1} ${y1}C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2}`);pth.setAttribute('pathLength','1');svg.append(pth);
+      if(!calm())pth.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:650,easing:'cubic-bezier(.3,0,.1,1)'})})});
+  $('cap').textContent=`${a.w}: ${a.x.m} ${bits.join(' ')}`;
+}
+function rest(){
+  actors.forEach(a=>{a.on=false;a.b.classList.remove('hot','kin')});
+  const r=main.lastElementChild.querySelector('.rows');if(!r)return;r.classList.remove('on');r.querySelector('svg')?.remove();
+  const c=main.lastElementChild.querySelector('.cap');if(c)c.textContent=quiet||still.matches?'Holding still. Point at a word to see what it means.':touch.matches?'Scroll slowly. Words wake as they pass the middle.':'Point at a word to wake it.';
+}
+let restT=0,rowNow=null;
+addEventListener('scroll',()=>{
+  if(view!=='wall'||!touch.matches||!actors.length)return;
+  const m=innerHeight*.45;let best=null,bd=60;main.querySelectorAll('.row').forEach(r=>{const q=r.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-m);if(d<bd){bd=d;best=r}});
+  if(best!==rowNow||!actors.some(a=>a.on)){rowNow=best;const as=best?actors.filter(a=>a.b.parentNode===best):[];as.length?wake(as,best.parentNode,w=>actors.some(a=>a.w===w)):rest()}
+  clearTimeout(restT);restT=setTimeout(rest,2600);
+},{passive:true});
+let pt=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(document.hidden)return;
+  const dt=Math.min(.04,(now-pt)/1000||.016);pt=now;
+  const still_=calm();
+  actors.forEach(a=>{
+    if(!a.on&&a.amp===0)return;
+    a.amp+=((a.on&&!still_?1:0)-a.amp)*Math.min(1,dt*(a.on?9:7));a.bt+=dt;if(!a.on&&a.amp<.004)a.amp=0;
+    const f=B[a.x.b],n=a.L.length;a.L.forEach((l,i)=>{const o=pose(a.amp?f(i,n,a.bt,ptr[0],ptr[1]):{},a.amp,a.wt);put(l,o,a.x.f,o.ch||a.x.w[i])});
+  });
+  const s=cur;if(!s)return;
+  const t=(now-s.t0)/1000,n=s.L.length,wants=!still_&&t>1.3&&(now<s.until||s.hover);
+  if(wants&&s.amp<.02&&!s.going)s.bt=START[s.x.b]||0;
+  s.going=wants;s.amp+=((wants?1:0)-s.amp)*(still_?1:Math.min(1,dt*(wants?3:4)));if(!wants&&s.amp<.004)s.amp=0;s.bt+=dt;
+  if(still_)s.g=s.gt;else{s.gv+=((s.gt-s.g)*190-s.gv*17)*dt;s.g+=s.gv*dt}
+  s.wt+=(s.base-s.wt)*(still_?1:Math.min(1,dt*7));
+  const g=s.g,amp=s.amp*cl(1-g*1.6),th=(now-s.thud)/1000,go=s.gone?(now-s.gone)/1000:0,sd=(now-s.said)/1000,f=B[s.x.b];
+  s.parts.forEach(q=>{const k=1+(q.k-1)*cl(g,0,1);q.p.style.transform=Math.abs(g)>.001?`translate(${q.dx*g}px,${q.dy*g}px) scale(${k})`:''});
+  s.L.forEach((l,i)=>{
+    const o=pose(amp?f(i,n,s.bt,ptr[0],ptr[1]):{},amp,s.wt);
+    if(!still_){
+      const q=cl((t-i*.045)/.65),e=1+2.2*(q-1)**3+1.2*(q-1)**2;o.y+=(1-e)*1.1;o.r+=(1-e)*(i%2?22:-22);o.o*=cl(q*4);
+      if(th<.9){const z=th-i*.018;if(z>0){o.y+=-.34*Math.exp(-z*5)*Math.abs(C(z*13));o.sy*=1-.18*Math.exp(-z*9)*Math.abs(S(z*13))}}
+      if(sd<1.1){const z=sd-i*.07;if(z>0&&z<.35)o.y-=S(z/.35*3.14)*.16}
+      if(go){const z=Math.max(0,go-rnd(i)*.12);o.y+=z*z*14;o.r+=z*(rnd(i,5)-.5)*340}
+    }
+    put(l,o,s.x.f,o.ch||s.x.w[i]);
+  });
+}
+function pose(o,amp,wt){
+  const m=(v,d)=>v===undefined?d:d+(v-d)*amp;
+  return{x:m(o.x,0),y:m(o.y,0),r:m(o.r,0),sx:m(o.sx,1),sy:m(o.sy,1),o:m(o.o,1),w:wt+m(o.w,0),d:100+m(o.d,0),ch:o.ch};
+}
+function put(l,o,f,c){
+  if(l.textContent!==c)l.textContent=c;
+  l.style.transform=`translate(${o.x.toFixed(3)}em,${o.y.toFixed(3)}em) rotate(${o.r.toFixed(1)}deg) scale(${o.sx.toFixed(3)},${o.sy.toFixed(3)})`;
+  l.style.opacity=o.o.toFixed(2);
+  const fv=font(f,cl(o.w,100,900),cl(o.d,50,150));if(l._f!==fv)l.style.fontVariationSettings=l._f=fv;
+}
+addEventListener('pointermove',e=>{ptr=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1]},{passive:true});
+let own_hash='';
+const setHash=h=>{own_hash=h;if(!/^[a-z-]+$/.test(h))return;try{if(location.hash!=='#'+h)location.hash=h}catch{}};
+const route=()=>{const h=location.hash.slice(1);if(h===own_hash&&main.children.length)return;if(h==='wall')wall();else if(info(h))show(h);else if(!main.children.length)next()};
+addEventListener('hashchange',route);
+let wideWas=innerWidth;
+addEventListener('resize',()=>{if(innerWidth===wideWas)return;wideWas=innerWidth;if(cur)fit(cur);else if(view==='wall'&&main.querySelector('.row'))wall();else if(view==='seal')show(own_hash)});
+function refresh(){
+  if(view==='wall'){if(!demo)wall();return}
+  if(view==='seal'){if(kept[own_hash])show(own_hash);return}
+  if(cur){const typing=document.activeElement?.id==='note';if(kept[cur.w])cur.base=wt(kept[cur.w]);if(!typing)fill(cur)}
+}
+function tell(m){const p=el('p',{class:'note',role:'status'},m);cur?cur.act.prepend(p):main.lastElementChild.querySelector('header').after(p)}
+const F=['a-w','a-m','a-r','a-n'];
+const dr=LS('draft.add')||{};F.forEach(i=>{$(i).value=dr[i]||'';$(i).oninput=()=>LS('draft.add',Object.fromEntries(F.map(j=>[j,$(j).value])))});
+$('a-no').onclick=()=>$('add').close();
+$('addf').onsubmit=e=>{
+  const w=$('a-w').value.trim().toLowerCase().replace(/[\/.#]/g,'');if(!w){e.preventDefault();return}
+  const now=Date.now(),note=$('a-n').value.trim();
+  if(!kept[w])kept[w]={w,at:now,log:note?[{t:'heard',note,at:now}]:[],...(by[w]?{}:{own:{m:$('a-m').value.trim(),r:$('a-r').value.trim()}})};
+  save(w);F.forEach(i=>$(i).value='');LS('draft.add',{});demo=false;show(w,'grow');
+};
+const go=()=>{route();requestAnimationFrame(frame);boot()};
+const fonts=Promise.all(['100px Fraunces','100px Anybody','18px Newsreader'].map(f=>document.fonts.load(f))).catch(()=>{});
+Promise.race([fonts,new Promise(r=>setTimeout(r,2500))]).then(go);
+document.fonts.ready.then(()=>{if(cur)fit(cur)});
+}
+if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

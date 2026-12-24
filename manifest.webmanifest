@@ -1,0 +1,29 @@
+{
+ "name": "Heft",
+ "short_name": "Heft",
+ "description": "Meet a strange English word, pull it apart to its roots, and make it heavier each time you use it.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffd21f",
+ "theme_color": "#ffd21f",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
