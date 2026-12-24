@@ -1,4 +1,4 @@
-const CACHE='heft-3c01415b5a';
+const CACHE='heft-baab8d138e';
 const ASSETS=['./','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','fonts/anybody-latin.woff2','fonts/fraunces-latin.woff2','fonts/newsreader-latin.woff2','fonts/newsreader-italic-latin.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('heft-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
